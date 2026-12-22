@@ -6181,6 +6181,8 @@ window.quizClean=o=>{if(!o||typeof o!=='object')return null;const r={st:{},hist:
 <script>(()=>{const $=i=>document.getElementById(i);
 const SB='https://djlitkayohggnoqdgyal.supabase.co',KEY='sb_publishable_F21COQWgK-SXELUMdbqctg_Xxp-FpYL',GH='https://hochyc.github.io/Appka-v-pracky-testy/';
 const AVAIL=window.__CLOUD_FORCE||/(^|\.)github\.io$/.test(location.hostname);
+if(AVAIL){document.documentElement.classList.add('cloudv');const st=document.createElement('style');st.textContent='html.cloudv nav details.pf,html.cloudv #tut,html.cloudv #hprof{display:none!important}';document.head.append(st)}
+const toBound=()=>{const p=bound(),s=$('pfs');if(!p||!s)return false;if(!BF.profs.some(x=>x.id===p)){ls.s('bf:cloudprof:'+S.user.id,BF.cur);return false}if(p===BF.cur)return false;s.value=p;s.dispatchEvent(new Event('change'));return true};
 const ls={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const btn=(txt,fn,pri)=>{const b=el('button',pri?'pri':'',txt);b.type='button';b.onclick=fn;return b};
@@ -6262,7 +6264,7 @@ const fetchVals=async keys=>{const out=[];for(let i=0;i<keys.length;i+=40){const
 const merge=(rows,prefer)=>{const d=D();let ch=false;for(const row of rows){const ts=Date.parse(row.updated_at)||0;const lt=d._ts[row.key]||0;d._rs[row.key]=ts;
   if(prefer==='cloud'||(prefer!=='local'&&ts>=lt&&!queue.has(row.key))||(prefer!=='local'&&ts>lt)){if(apply(row.key,row.value)){d._ts[row.key]=ts;queue.delete(row.key);ch=true}}
   else if(ts<lt)queue.add(row.key)}return ch};
-const sync=async(manual)=>{if(!S)return;if(busy){again=true;return}if(!bound())return firstLink(true);if(bound()!==BF.cur){state='other';paint();return}
+const sync=async(manual)=>{if(!S)return;if(busy){again=true;return}if(!bound())return firstLink(true);if(bound()!==BF.cur){if(toBound())return;if(bound()!==BF.cur){state='other';paint();return}}
  busy=true;state='busy';errMsg='';paint();
  try{if(!await refresh())throw new Error('auth');const d=D();const list=await listRemote();const rk={};
   const need=[];for(const r of list){const ts=Date.parse(r.updated_at)||0;rk[r.key]=ts;if(ts!==d._rs[r.key]||manual&&!fullDone)need.push(r.key)}
@@ -6275,7 +6277,7 @@ const sync=async(manual)=>{if(!S)return;if(busy){again=true;return}if(!bound())r
  busy=false;paint();if(again||(queue.size&&state==='ok')){again=false;clearTimeout(tmr);tmr=setTimeout(()=>sync(false),800)}};
 const hasLocal=()=>{const d=BF.D;return Object.keys(d.notes||{}).length||Object.keys(d.ink||{}).length||Object.keys(d.rate||{}).length||(d.hid||[]).length||((d.quiz||{}).hist||[]).length};
 const bind=async pid=>{ls.s('bf:cloudprof:'+S.user.id,pid);fullDone=false;await firstLink(true)};
-const firstLink=async(force)=>{if(!S)return;if(!force&&bound()){paint();if(bound()===BF.cur)return sync();state='other';paint();return}
+const firstLink=async(force)=>{if(!S)return;if(!force&&bound()){paint();if(bound()!==BF.cur)toBound();if(bound()===BF.cur)return sync();state='other';paint();return}
  state='busy';paint();let rows;try{await refresh();const l=await listRemote();rows=l.length?await fetchVals(l.map(r=>r.key)):[]}catch(e){state='err';errMsg='Nepodařilo se načíst data z cloudu: '+e.message;paint();return}
  const go=async prefer=>{pending=null;ls.s('bf:cloudprof:'+S.user.id,BF.cur);const d=D();d._rs={};if(prefer==='cloud'){for(const k in entries())if(!rows.some(r=>r.key===k)){apply(k,null)}}
   merge(rows,prefer);const e=entries(),rk=new Set(rows.map(r=>r.key));for(const k in e)if(prefer==='local'||!rk.has(k)){stamp(d,k);queue.add(k)}if(prefer==='local')rows.forEach(r=>{if(!(r.key in e)){stamp(d,r.key);queue.add(r.key)}});
@@ -6292,4 +6294,4 @@ addEventListener('online',()=>sync());setInterval(()=>{if(document.visibilitySta
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='pfs')setTimeout(()=>{takeSnap();if(S){fullDone=false;state=bound()===BF.cur?'ok':'other';paint();if(state==='ok')sync()}},50)});
 paint();
 })();</script>
-<div id="verze" title="Verze souboru">v50 · 22.12. 23:08</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v52 · 23.12. 00:21</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
