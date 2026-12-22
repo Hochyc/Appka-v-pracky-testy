@@ -4427,107 +4427,139 @@ window.quizRoute=h=>{scrollTo(0,0);if(h==='drill')return drillSetup();if(h==='te
 window.quizClean=o=>{if(!o||typeof o!=='object')return null;const r={st:{},hist:[]};if(o.st&&typeof o.st==='object')for(const k in o.st){const v=o.st[k];if(/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object')r.st[k]={ok:+v.ok||0,bad:+v.bad||0,last:v.last===1?1:0}}if(Array.isArray(o.hist))r.hist=o.hist.slice(-50).filter(x=>x&&isFinite(x.p)&&isFinite(x.m)).map(x=>({d:+x.d||0,p:+x.p,m:+x.m,s:+x.s||0}));return r};
 })();</script>
 <style>
-#cloudbox{margin:8px 0}#cloudbox summary .cst{font-weight:400;color:var(--mu);font-size:13px;margin-left:auto}
-#cloudbox .cb{display:grid;gap:8px;padding:8px 2px 4px}
-#cloudbox input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
-#cloudbox .cr{display:flex;gap:6px;flex-wrap:wrap}#cloudbox .cr button{flex:1 1 auto;width:auto!important;margin:0!important;min-height:38px;font-size:14px!important;padding:6px 10px}
-#cloudbox .cm{font-size:13px;color:var(--mu);margin:0}#cloudbox .ce{color:var(--rx)}
-#cloudbox .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mu);margin-right:6px;vertical-align:1px}
-#cloudbox .cdot.on{background:var(--rv)}#cloudbox .cdot.busy{background:var(--rm)}#cloudbox .cdot.err{background:var(--rx)}
-#cloudbox .cq{background:var(--sf);border-radius:10px;padding:10px;display:grid;gap:6px}
+#topr{position:fixed;top:8px;right:10px;z-index:40;display:flex;align-items:center;gap:8px}
+#topr #verze{position:static;opacity:.85}
+#acct{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:17px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);font:600 14px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.12);white-space:nowrap;margin:0}
+#acct:hover{border-color:var(--ac)}#acct.out{background:var(--ac);color:var(--bg);border-color:var(--ac)}
+#acct .av{width:22px;height:22px;border-radius:50%;background:var(--sf);color:var(--ac);display:grid;place-items:center;font-size:12px;font-weight:700;margin-left:-8px;position:relative}
+#acct .cdot{position:absolute;right:-2px;bottom:-2px;width:9px;height:9px;border-radius:50%;border:2px solid var(--bg);background:var(--mu)}
+.cdot.on{background:var(--rv)!important}.cdot.busy{background:var(--rm)!important}.cdot.err{background:var(--rx)!important}
+#acctpop{position:fixed;top:50px;right:10px;z-index:41;width:min(340px,calc(100vw - 20px));background:var(--bg);color:var(--ink);border:1px solid var(--ln);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.25);padding:14px;display:grid;gap:10px;transform-origin:top right;transition:opacity .15s,transform .15s}
+#acctpop[hidden]{display:grid!important;opacity:0;transform:scale(.96) translateY(-4px);pointer-events:none;visibility:hidden}
+#acctpop .ctabs{display:grid;grid-template-columns:1fr 1fr;background:var(--sf);border-radius:10px;padding:3px;gap:3px}
+#acctpop .ctabs button{border:0;background:none;border-radius:8px;padding:7px;font:600 14px system-ui,sans-serif;color:var(--mu);cursor:pointer;margin:0}
+#acctpop .ctabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#acctpop input{font:inherit;font-size:16px;padding:9px 11px;border:1px solid var(--ln);border-radius:9px;background:var(--bg);color:var(--ink);width:100%;box-sizing:border-box}
+#acctpop .cr{display:flex;gap:6px;flex-wrap:wrap}#acctpop .cr button{flex:1 1 auto;margin:0;min-height:38px;font-size:14px;padding:6px 10px;border-radius:9px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+#acctpop .cr button.pri{background:var(--ac);color:var(--bg);border-color:var(--ac);font-weight:600}
+#acctpop .cm{font-size:13px;color:var(--mu);margin:0;line-height:1.45}#acctpop .ce{color:var(--rx)}#acctpop .ch{font-weight:700;font-size:15px;margin:0;display:flex;align-items:center;gap:8px}
+#acctpop .ch .cdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--mu)}
+#acctpop .cq{background:var(--sf);border-radius:10px;padding:10px;display:grid;gap:6px}
+@media(max-width:600px){#acct .lbl{display:none}#acct{padding:0 9px}#acct .av{margin-left:0}#acct.out .lbl{display:inline}#acct.out{padding:0 12px}}
+@media(max-width:700px){#study main{padding-top:36px}#study .q,#study main [id]{scroll-margin-top:46px}}@media print{#topr,#acctpop{display:none!important}}
 </style>
 <script>(()=>{const $=i=>document.getElementById(i);
 const SB='https://djlitkayohggnoqdgyal.supabase.co',KEY='sb_publishable_F21COQWgK-SXELUMdbqctg_Xxp-FpYL',GH='https://hochyc.github.io/Appka-v-pracky-testy/';
 const AVAIL=window.__CLOUD_FORCE||/(^|\.)github\.io$/.test(location.hostname);
 const ls={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
-/* ---------- UI ---------- */
-const host=document.querySelector('#ntb .pf');if(!host)return;
-const box=document.createElement('details');box.className='pf';box.id='cloudbox';box.innerHTML='<summary>☁ Cloud <span class="cst" id="cst"></span></summary><div class="cb" id="cbody"></div>';host.parentNode.insertBefore(box,host);
 const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
 const btn=(txt,fn,pri)=>{const b=el('button',pri?'pri':'',txt);b.type='button';b.onclick=fn;return b};
-let state='off',lastSync=0,errMsg='',pending=null;
+/* ---------- UI shell (top right) ---------- */
+const top=el('div');top.id='topr';const ab=el('button');ab.id='acct';ab.type='button';ab.setAttribute('aria-haspopup','dialog');ab.setAttribute('aria-expanded','false');top.append(ab);document.body.append(top);
+const pop=el('div');pop.id='acctpop';pop.hidden=true;pop.setAttribute('role','dialog');pop.setAttribute('aria-label','Účet');pop.innerHTML='<div id="cbody" style="display:grid;gap:10px"></div>';document.body.append(pop);
+const mvV=()=>{const v=$('verze');if(v&&v.parentNode!==top)top.insertBefore(v,ab)};mvV();document.addEventListener('DOMContentLoaded',mvV);setTimeout(mvV,0);
+const openPop=o=>{pop.hidden=!o;ab.setAttribute('aria-expanded',String(o));if(o){paint();const f=pop.querySelector('input');if(f&&matchMedia('(pointer:fine)').matches)setTimeout(()=>f.focus(),30)}};
+ab.onclick=e=>{e.stopPropagation();openPop(pop.hidden)};
+document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!ab.contains(e.target))openPop(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden){openPop(false);ab.focus()}});
+let state='off',lastSync=0,errMsg='',pending=null,tab='in',info='';
 const tm=t=>t?new Date(t).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
-const stTxt=()=>!AVAIL?'jen na GitHub verzi':!S?'nepřihlášeno':state==='busy'?'ukládám…':state==='err'?'chyba':state==='other'?'jiný profil':'uloženo'+(lastSync?' '+tm(lastSync):'');
-const paint=()=>{$('cst').textContent=stTxt();const b=$('cbody');b.replaceChildren();
- if(!AVAIL){const p=el('p','cm','Ukládání do cloudu (přihlášení e-mailem, stejná data na všech zařízeních) funguje ve verzi stránky na GitHubu: ');const a=el('a',null,'otevřít verzi s cloudem');a.href=GH;a.target='_blank';a.rel='noopener';p.append(a,'. Tady se data ukládají jen do tohoto prohlížeče.');b.append(p);return}
- if(!S){const em=el('input');em.type='email';em.id='cem';em.autocomplete='email';em.placeholder='E-mail';em.setAttribute('aria-label','E-mail');
-  const pw=el('input');pw.type='password';pw.id='cpw';pw.autocomplete='current-password';pw.placeholder='Heslo (aspoň 6 znaků)';pw.setAttribute('aria-label','Heslo');
-  const r=el('div','cr');r.append(btn('Přihlásit',()=>auth('login',em.value,pw.value),true),btn('Vytvořit účet',()=>auth('signup',em.value,pw.value)));
-  b.append(em,pw,r);if(errMsg)b.append(el('p','cm ce',errMsg));
-  b.append(el('p','cm','Po přihlášení se poznámky, hodnocení, kresby, skryté body a výsledky testů ukládají do cloudu (Supabase, server v EU) a jsou stejné na všech vašich zařízeních. Vidíte je jen vy. Bez přihlášení vše funguje jako dosud, jen v tomto prohlížeči.'));
-  pw.addEventListener('keydown',e=>{if(e.key==='Enter')auth('login',em.value,pw.value)});return}
- const dot=el('span','cdot '+(state==='busy'?'busy':state==='err'?'err':state==='other'?'':'on'));const who=el('p','cm');who.append(dot,'Přihlášen: ',el('b',null,S.user.email||''));b.append(who);
+const dotCls=()=>state==='busy'?'busy':state==='err'?'err':state==='other'?'':'on';
+const stTxt=()=>!AVAIL?'Cloud je jen ve verzi na GitHubu':!S?'Nepřihlášeno – data jen v tomto zařízení':state==='busy'?'Ukládám…':state==='err'?'Chyba synchronizace':state==='other'?'Tento profil se do cloudu neukládá':'Uloženo v cloudu'+(lastSync?' '+tm(lastSync):'');
+const paintBtn=()=>{ab.replaceChildren();ab.title=stTxt();
+ if(!S){ab.className='out';ab.append(el('span','lbl',AVAIL?'Přihlásit se':'☁ Cloud'));return}
+ ab.className='';const av=el('span','av',(S.user.email||'?')[0].toUpperCase());av.append(el('span','cdot '+dotCls()));ab.append(av,el('span','lbl',state==='busy'?'Ukládám…':state==='err'?'Chyba':'Uloženo'))};
+const paint=()=>{paintBtn();const b=$('cbody');if(!b)return;b.replaceChildren();
+ if(!AVAIL){b.append(el('p','ch','☁ Ukládání do cloudu'));const p=el('p','cm','Přihlášení a stejná data na všech zařízeních fungují ve verzi stránky na GitHubu: ');const a=el('a',null,'otevřít verzi s cloudem');a.href=GH;a.target='_blank';a.rel='noopener';p.append(a,'. Tady se data ukládají jen do tohoto prohlížeče.');b.append(p);return}
+ if(!S){const tb=el('div','ctabs');tb.setAttribute('role','tablist');
+  [['in','Přihlášení'],['up','Registrace']].forEach(([k,l])=>{const x=btn(l,()=>{tab=k;errMsg='';info='';paint()});x.setAttribute('role','tab');x.setAttribute('aria-selected',String(tab===k));tb.append(x)});b.append(tb);
+  const f=el('form');f.style.cssText='display:grid;gap:8px;margin:0';f.noValidate=true;
+  const em=el('input');em.type='email';em.id='cem';em.autocomplete='email';em.placeholder='E-mail';em.setAttribute('aria-label','E-mail');
+  const pw=el('input');pw.type='password';pw.id='cpw';pw.autocomplete=tab==='up'?'new-password':'current-password';pw.placeholder=tab==='up'?'Heslo (aspoň 6 znaků)':'Heslo';pw.setAttribute('aria-label','Heslo');f.append(em,pw);
+  let pw2=null;if(tab==='up'){pw2=el('input');pw2.type='password';pw2.id='cpw2';pw2.autocomplete='new-password';pw2.placeholder='Heslo znovu';pw2.setAttribute('aria-label','Heslo znovu');f.append(pw2)}
+  const r=el('div','cr');const sb=el('button','pri',tab==='up'?'Vytvořit účet':'Přihlásit se');sb.type='submit';r.append(sb);f.append(r);
+  f.onsubmit=e=>{e.preventDefault();if(tab==='up'&&pw2.value!==pw.value){errMsg='Hesla se neshodují.';paint();return}auth(tab==='up'?'signup':'login',em.value,pw.value)};
+  b.append(f);if(errMsg)b.append(el('p','cm ce',errMsg));if(info)b.append(el('p','cm',info));
+  b.append(el('p','cm','Po přihlášení se poznámky, hodnocení, kresby, skryté body a výsledky testů ukládají do cloudu a jsou stejné na všech vašich zařízeních. Vidíte je jen vy. Bez přihlášení vše funguje dál, jen v tomto prohlížeči.'));return}
+ const h=el('p','ch');const d=el('span','cdot '+dotCls());h.append(d,S.user.email||'');b.append(h);
  const prof=BF.profs.find(p=>p.id===(bound()||BF.cur));
- if(state==='other'){b.append(el('p','cm','Cloud je propojený s profilem „'+(prof?prof.name:'?')+'“. Ostatní profily se ukládají jen do tohoto zařízení.'));const r=el('div','cr');r.append(btn('Přepnout na „'+(prof?prof.name:'')+'“',()=>{const s=$('pfs');if(s&&prof){s.value=prof.id;s.dispatchEvent(new Event('change'))}}),btn('Propojit tento profil',()=>{bind(BF.cur,true)}));b.append(r)}
- else if(state!=='err')b.append(el('p','cm','Profil „'+(prof?prof.name:'')+'“ se synchronizuje'+(lastSync?', naposledy v '+tm(lastSync):'')+'.'));
- if(pending)b.append(pending);
- if(errMsg)b.append(el('p','cm ce',errMsg));
+ b.append(el('p','cm',stTxt()+'.'));
+ if(state==='other'){b.append(el('p','cm','Cloud je propojený s profilem „'+(prof?prof.name:'?')+'“. Ostatní profily se ukládají jen do tohoto zařízení.'));const r=el('div','cr');r.append(btn('Přepnout na „'+(prof?prof.name:'')+'“',()=>{const s=$('pfs');if(s&&prof){s.value=prof.id;s.dispatchEvent(new Event('change'))}}),btn('Propojit tento profil',()=>bind(BF.cur)));b.append(r)}
+ else if(prof&&state!=='err')b.append(el('p','cm','Synchronizuje se profil „'+prof.name+'“.'));
+ if(pending)b.append(pending);if(errMsg)b.append(el('p','cm ce',errMsg));
  const r=el('div','cr');r.append(btn('Synchronizovat teď',()=>sync(true)),btn('Odhlásit',logout));b.append(r)};
 /* ---------- auth ---------- */
 let S=ls.g('bf:sb');
 const hdr=(json=true)=>{const h={apikey:KEY};if(S)h.Authorization='Bearer '+S.access_token;if(json)h['Content-Type']='application/json';return h};
 const setS=d=>{S={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)-60)*1000,user:{id:d.user&&d.user.id,email:d.user&&d.user.email}};ls.s('bf:sb',S)};
-const errText=(j,st)=>{const m=(j&&(j.error_description||j.msg||j.message||j.error))||'';if(/invalid login|invalid_credentials/i.test(m))return 'Nesprávný e-mail nebo heslo.';if(/already registered|already exists/i.test(m))return 'Účet s tímto e-mailem už existuje, přihlaste se.';if(/not confirmed/i.test(m))return 'E-mail ještě není potvrzený. V Supabase je zapnuté potvrzování e-mailem.';if(/password/i.test(m)&&/6/.test(m))return 'Heslo musí mít aspoň 6 znaků.';if(st===429)return 'Příliš mnoho pokusů, zkuste to za chvíli.';return m||('Chyba spojení ('+st+').')};
-const auth=async(mode,email,pw)=>{email=String(email||'').trim();errMsg='';if(!/^\S+@\S+\.\S+$/.test(email)){errMsg='Zadejte platný e-mail.';paint();return}if(String(pw||'').length<6){errMsg='Heslo musí mít aspoň 6 znaků.';paint();return}
+const errText=(j,st)=>{const m=(j&&(j.error_description||j.msg||j.message||j.error))||'';if(/invalid login|invalid_credentials/i.test(m))return 'Nesprávný e-mail nebo heslo.';if(/already registered|already exists/i.test(m))return 'Účet s tímto e-mailem už existuje, přihlaste se.';if(/not confirmed/i.test(m))return 'E-mail ještě není potvrzený.';if(/password/i.test(m)&&/6/.test(m))return 'Heslo musí mít aspoň 6 znaků.';if(st===429)return 'Příliš mnoho pokusů, zkuste to za chvíli.';return m||('Chyba spojení ('+st+').')};
+const auth=async(mode,email,pw)=>{email=String(email||'').trim();errMsg='';info='';if(!/^\S+@\S+\.\S+$/.test(email)){errMsg='Zadejte platný e-mail.';paint();return}if(String(pw||'').length<6){errMsg='Heslo musí mít aspoň 6 znaků.';paint();return}
  state='busy';paint();
  try{const url=mode==='signup'?SB+'/auth/v1/signup':SB+'/auth/v1/token?grant_type=password';const r=await fetch(url,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});const j=await r.json().catch(()=>({}));
   if(!r.ok){state='off';errMsg=errText(j,r.status);paint();return}
-  if(!j.access_token){state='off';errMsg='Účet je vytvořený, ale Supabase čeká na potvrzení e-mailem. Vypněte v Supabase „Confirm email“, nebo účet potvrďte.';paint();return}
+  if(!j.access_token){state='off';tab='in';info='Účet je vytvořený, ale čeká na potvrzení e-mailem.';paint();return}
   setS(j);state='ok';await firstLink()}catch(e){state='off';errMsg='Nepodařilo se spojit se serverem. Jste online?';paint()}};
 const refresh=async()=>{if(!S)return false;if(Date.now()<S.expires_at)return true;try{const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh_token})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token){if(r.status>=400&&r.status<500){S=null;ls.d('bf:sb');errMsg='Přihlášení vypršelo, přihlaste se znovu.';paint()}return false}setS(j);return true}catch(e){return false}};
 const logout=async()=>{try{if(S)await fetch(SB+'/auth/v1/logout',{method:'POST',headers:hdr()})}catch(e){}S=null;ls.d('bf:sb');state='off';errMsg='';pending=null;paint()};
 /* ---------- data mapping ---------- */
 const bound=()=>S?ls.g('bf:cloudprof:'+S.user.id):null;
-const D=()=>{const d=BF.D;d._ts=d._ts&&typeof d._ts==='object'?d._ts:{};return d};
+const D=()=>{const d=BF.D;if(!d._ts||typeof d._ts!=='object')d._ts={};if(!d._rs||typeof d._rs!=='object')d._rs={};return d};
 const entries=()=>{const d=BF.D,o={};for(const k in d.notes||{})if(d.notes[k])o['n:'+k]=d.notes[k];for(const k in d.ink||{})o['i:'+k]=d.ink[k];for(const k in d.rate||{})if(d.rate[k])o['r:'+k]=d.rate[k];o.hid=d.hid||[];o.quiz=d.quiz||{st:{},hist:[]};return o};
-const apply=(k,v)=>{const d=BF.D;const m=/^([nir]):(o\d{1,3})$/.exec(k);
+const isDel=v=>v==null||(typeof v==='object'&&!Array.isArray(v)&&v._del===1);
+const apply=(k,v)=>{const d=BF.D;if(isDel(v))v=null;const m=/^([nir]):(o\d{1,3})$/.exec(k);
  if(m){const id=m[2];if(m[1]==='n'){d.notes=d.notes||{};if(typeof v==='string'&&v)d.notes[id]=BF.clean(v).slice(0,200000);else delete d.notes[id]}
   else if(m[1]==='i'){d.ink=d.ink||{};const c=v&&window.inkClean?inkClean(v):null;if(c)d.ink[id]=c;else delete d.ink[id]}
   else{d.rate=d.rate||{};if(['v','m','x'].includes(v))d.rate[id]=v;else delete d.rate[id]}return true}
  if(k==='hid'){d.hid=Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,5000):[];return true}
- if(k==='quiz'){const c=window.quizClean?quizClean(v):null;d.quiz=c||{st:{},hist:[]};return true}return false};
+ if(k==='quiz'){const c=v&&window.quizClean?quizClean(v):null;d.quiz=c||{st:{},hist:[]};return true}return false};
 let snap={};const takeSnap=window.cloudResnap=()=>{const e=entries();snap={};for(const k in e)snap[k]=JSON.stringify(e[k])};
+const saveLocal=()=>{window.__cloudQuiet=1;try{BF.saveQuiet()}finally{window.__cloudQuiet=0}};
 /* ---------- sync ---------- */
-let queue=new Set(),busy=false,tmr=0;
-window.cloudDirty=()=>{if(window.__cloudQuiet)return;const d=D(),e=entries(),now=Date.now();for(const k in e){const j=JSON.stringify(e[k]);if(snap[k]!==j){snap[k]=j;d._ts[k]=now;queue.add(k)}}for(const k in snap)if(!(k in e)){delete snap[k];d._ts[k]=now;queue.add(k)}
- window.__cloudQuiet=1;BF.saveQuiet();window.__cloudQuiet=0;if(S&&bound()===BF.cur&&queue.size){clearTimeout(tmr);tmr=setTimeout(()=>sync(false),1200)}};
-const push=async()=>{if(!queue.size)return true;const e=entries(),d=D();const keys=[...queue];const rows=keys.map(k=>({key:k,value:k in e?e[k]:null,updated_at:new Date(d._ts[k]||Date.now()).toISOString()}));
- for(let i=0;i<rows.length;i+=200){const r=await fetch(SB+'/rest/v1/user_data?on_conflict=user_id,key',{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+200))});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(/permission denied/i.test(j.message||'')?'Supabase nepovolil přístup k tabulce user_data (chybí GRANT pro roli authenticated)':(j.message||('HTTP '+r.status)))}}
- keys.forEach(k=>queue.delete(k));return true};
-const pull=async(all)=>{const lp=all?0:(ls.g('bf:cloudpull:'+S.user.id)||0);let url=SB+'/rest/v1/user_data?select=key,value,updated_at&order=updated_at.asc&limit=5000';if(lp)url+='&updated_at=gt.'+encodeURIComponent(new Date(lp-5000).toISOString());
- const r=await fetch(url,{headers:hdr(false)});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(/permission denied/i.test(j.message||'')?'Supabase nepovolil přístup k tabulce user_data (chybí GRANT pro roli authenticated)':(j.message||('HTTP '+r.status)))}return r.json()};
-const merge=(rows,prefer)=>{const d=D();let ch=false,mx=0;for(const row of rows){const ts=Date.parse(row.updated_at)||0;mx=Math.max(mx,ts);const lt=d._ts[row.key]||0;
-  if(prefer==='cloud'||(prefer!=='local'&&ts>lt)){if(apply(row.key,row.value)){d._ts[row.key]=ts;queue.delete(row.key);ch=true}}}
- return {ch,mx}};
-let fullDone=false,again=false;
-const sync=async(manual)=>{if(!S)return;if(busy){again=true;return}if(!bound())return firstLink(true);if(bound()!==BF.cur){state='other';paint();return}busy=true;state='busy';errMsg='';paint();
- try{if(!await refresh())throw new Error('auth');const full=manual||!fullDone;const rows=await pull(full);const {ch,mx}=merge(rows);
-  if(full){const d=D(),rm={};rows.forEach(r=>rm[r.key]=r);const e=entries(),now=Date.now();
-   for(const k in e){if(!d._ts[k])d._ts[k]=now;const r=rm[k];if(!r||(Date.parse(r.updated_at)<d._ts[k]&&JSON.stringify(r.value)!==JSON.stringify(e[k])))queue.add(k)}
-   for(const k in d._ts)if(!(k in e)){const r=rm[k];if(r&&r.value!=null&&Date.parse(r.updated_at)<d._ts[k])queue.add(k)}
-   fullDone=true}if(ch){window.__cloudQuiet=1;BF.saveQuiet();BF.renderAll();window.__cloudQuiet=0}takeSnap();
-  await push();if(mx||rows.length)ls.s('bf:cloudpull:'+S.user.id,Math.max(mx,ls.g('bf:cloudpull:'+S.user.id)||0));lastSync=Date.now();state='ok'}
- catch(e){state='err';errMsg=e.message==='auth'?'Přihlášení vypršelo.':/relation|user_data|does not exist|42P01/i.test(e.message)?'V Supabase chybí tabulka user_data (krok s SQL).':'Synchronizace se nepovedla: '+e.message+'. Data zůstávají v tomto zařízení.'}
+let queue=new Set(),busy=false,again=false,fullDone=false,tmr=0;
+/* new local timestamp is always newer than the last cloud version this device has seen (clock-skew safe) */
+const stamp=(d,k)=>{d._ts[k]=Math.max(Date.now(),(d._rs[k]||0)+1,(d._ts[k]||0)+1)};
+window.cloudDirty=()=>{if(window.__cloudQuiet)return;const d=D(),e=entries();let ch=false;for(const k in e){const j=JSON.stringify(e[k]);if(snap[k]!==j){snap[k]=j;stamp(d,k);queue.add(k);ch=true}}for(const k in snap)if(!(k in e)){delete snap[k];stamp(d,k);queue.add(k);ch=true}
+ if(!ch)return;saveLocal();if(S&&bound()===BF.cur){clearTimeout(tmr);tmr=setTimeout(()=>sync(false),1000)}};
+const rows4=keys=>{const e=entries(),d=D();return keys.map(k=>({key:k,value:k in e?e[k]:{_del:1},updated_at:new Date(d._ts[k]||Date.now()).toISOString()}))};
+const UP=SB+'/rest/v1/user_data?on_conflict=user_id,key';
+const jerr=async r=>{const j=await r.json().catch(()=>({}));const m=j.message||j.hint||('HTTP '+r.status);return new Error(/permission denied/i.test(m)?'Supabase nepovolil přístup k tabulce user_data (chybí GRANT pro roli authenticated)':m)};
+const push=async()=>{if(!queue.size)return;const d=D();const keys=[...queue];const rows=rows4(keys);
+ for(let i=0;i<rows.length;i+=100){const r=await fetch(UP,{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+100))});if(!r.ok)throw await jerr(r)}
+ keys.forEach(k=>{queue.delete(k);d._rs[k]=Date.parse(rows.find(x=>x.key===k).updated_at)})};
+const getJ=async url=>{const r=await fetch(url,{headers:hdr(false)});if(!r.ok)throw await jerr(r);return r.json()};
+const listRemote=()=>getJ(SB+'/rest/v1/user_data?select=key,updated_at&limit=10000');
+const fetchVals=async keys=>{const out=[];for(let i=0;i<keys.length;i+=40){const ks=keys.slice(i,i+40).map(k=>'"'+k.replace(/"/g,'')+'"').join(',');out.push(...await getJ(SB+'/rest/v1/user_data?select=key,value,updated_at&key=in.('+encodeURIComponent(ks)+')'))}return out};
+const merge=(rows,prefer)=>{const d=D();let ch=false;for(const row of rows){const ts=Date.parse(row.updated_at)||0;const lt=d._ts[row.key]||0;d._rs[row.key]=ts;
+  if(prefer==='cloud'||(prefer!=='local'&&ts>=lt&&!queue.has(row.key))||(prefer!=='local'&&ts>lt)){if(apply(row.key,row.value)){d._ts[row.key]=ts;queue.delete(row.key);ch=true}}
+  else if(ts<lt)queue.add(row.key)}return ch};
+const sync=async(manual)=>{if(!S)return;if(busy){again=true;return}if(!bound())return firstLink(true);if(bound()!==BF.cur){state='other';paint();return}
+ busy=true;state='busy';errMsg='';paint();
+ try{if(!await refresh())throw new Error('auth');const d=D();const list=await listRemote();const rk={};
+  const need=[];for(const r of list){const ts=Date.parse(r.updated_at)||0;rk[r.key]=ts;if(ts!==d._rs[r.key]||manual&&!fullDone)need.push(r.key)}
+  const rows=need.length?await fetchVals(need):[];const ch=merge(rows);
+  if(manual||!fullDone){const e=entries();for(const k in e){if(!(k in rk)){if(!d._ts[k])stamp(d,k);queue.add(k)}else if((d._ts[k]||0)>rk[k])queue.add(k)}
+   for(const k in d._ts)if(!(k in e)&&(k in rk)&&d._ts[k]>rk[k])queue.add(k);fullDone=true}
+  if(ch)BF.renderAll();takeSnap();saveLocal();
+  await push();saveLocal();lastSync=Date.now();state='ok'}
+ catch(e){state='err';errMsg=e.message==='auth'?'Přihlášení vypršelo.':/relation|does not exist|42P01/i.test(e.message)?'V Supabase chybí tabulka user_data.':'Synchronizace se nepovedla: '+e.message+'. Data zůstávají v tomto zařízení.'}
  busy=false;paint();if(again||(queue.size&&state==='ok')){again=false;clearTimeout(tmr);tmr=setTimeout(()=>sync(false),800)}};
 const hasLocal=()=>{const d=BF.D;return Object.keys(d.notes||{}).length||Object.keys(d.ink||{}).length||Object.keys(d.rate||{}).length||(d.hid||[]).length||((d.quiz||{}).hist||[]).length};
-const bind=async(pid,ask)=>{ls.s('bf:cloudprof:'+S.user.id,pid);await firstLink(true)};
+const bind=async pid=>{ls.s('bf:cloudprof:'+S.user.id,pid);fullDone=false;await firstLink(true)};
 const firstLink=async(force)=>{if(!S)return;if(!force&&bound()){paint();if(bound()===BF.cur)return sync();state='other';paint();return}
- state='busy';paint();let rows;try{await refresh();rows=await pull(true)}catch(e){state='err';errMsg='Nepodařilo se načíst data z cloudu: '+e.message;paint();return}
- const go=async prefer=>{pending=null;ls.s('bf:cloudprof:'+S.user.id,BF.cur);const d=D();const {mx}=merge(rows,prefer);
-  window.__cloudQuiet=1;BF.saveQuiet();BF.renderAll();window.__cloudQuiet=0;
-  const e=entries(),rk=new Set(rows.map(r=>r.key));snap={};for(const k in e){snap[k]=JSON.stringify(e[k]);if(prefer==='local'||!rk.has(k))queue.add(k)}if(prefer==='local')rows.forEach(r=>{if(!(r.key in e))queue.add(r.key)});
-  ls.s('bf:cloudpull:'+S.user.id,mx||0);busy=false;await sync()};
+ state='busy';paint();let rows;try{await refresh();const l=await listRemote();rows=l.length?await fetchVals(l.map(r=>r.key)):[]}catch(e){state='err';errMsg='Nepodařilo se načíst data z cloudu: '+e.message;paint();return}
+ const go=async prefer=>{pending=null;ls.s('bf:cloudprof:'+S.user.id,BF.cur);const d=D();d._rs={};if(prefer==='cloud'){for(const k in entries())if(!rows.some(r=>r.key===k)){apply(k,null)}}
+  merge(rows,prefer);const e=entries(),rk=new Set(rows.map(r=>r.key));for(const k in e)if(prefer==='local'||!rk.has(k)){stamp(d,k);queue.add(k)}if(prefer==='local')rows.forEach(r=>{if(!(r.key in e)){stamp(d,r.key);queue.add(r.key)}});
+  saveLocal();BF.renderAll();takeSnap();fullDone=true;busy=false;await sync()};
  if(!rows.length||!hasLocal()){await go(rows.length?'cloud':'merge');return}
  const q=el('div','cq');q.append(el('p','cm','V cloudu už nějaká data máte a v tomto profilu také. Co s nimi?'));
- const r=el('div','cr');r.append(btn('Sloučit (doporučeno)',()=>go('merge'),true),btn('Použít jen cloud',()=>go('cloud')),btn('Přepsat cloud tímto zařízením',()=>go('local')));q.append(r,el('p','cm','Sloučit: spojí obojí; když je stejná otázka na obou místech, platí novější úprava.'));
- pending=q;state='ok';paint()};
+ const r=el('div','cr');r.append(btn('Sloučit (doporučeno)',()=>go('merge'),true),btn('Použít jen cloud',()=>go('cloud')),btn('Přepsat cloud tímto zařízením',()=>go('local')));q.append(r,el('p','cm','Sloučit: spojí obojí; když je stejná položka na obou místech, platí novější úprava.'));
+ pending=q;state='ok';openPop(true);paint()};
 /* ---------- lifecycle ---------- */
-if(AVAIL&&S){takeSnap();setTimeout(()=>firstLink(),300)}else takeSnap();
-const flush=()=>{if(!S||!queue.size||bound()!==BF.cur)return;try{const e=entries(),d=D();const rows=[...queue].map(k=>({key:k,value:k in e?e[k]:null,updated_at:new Date(d._ts[k]||Date.now()).toISOString()}));const body=JSON.stringify(rows);if(body.length>60000)return;
- fetch(SB+'/rest/v1/user_data?on_conflict=user_id,key',{method:'POST',keepalive:true,headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body})}catch(e){}};
+const flush=()=>{if(!S||!queue.size||bound()!==BF.cur)return;try{const body=JSON.stringify(rows4([...queue]));if(body.length>60000)return;fetch(UP,{method:'POST',keepalive:true,headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body})}catch(e){}};
+takeSnap();if(AVAIL&&S)setTimeout(()=>firstLink(),300);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();else flush()});addEventListener('pagehide',flush);
 addEventListener('online',()=>sync());setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
-document.addEventListener('change',e=>{if(e.target&&e.target.id==='pfs')setTimeout(()=>{takeSnap();if(S){state=bound()===BF.cur?'ok':'other';paint();if(state==='ok')sync()}},50)});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='pfs')setTimeout(()=>{takeSnap();if(S){fullDone=false;state=bound()===BF.cur?'ok':'other';paint();if(state==='ok')sync()}},50)});
 paint();
 })();</script>
-<div id="verze" title="Verze souboru">v24 · 22.12. 17:47</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v27 · 22.12. 18:03</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
