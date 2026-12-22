@@ -3678,7 +3678,7 @@ let D;
 const blank=()=>({notes:{},hid:[],done:{}});
 const loadP=()=>{D=ld(P+'p:'+cur);if(!D||typeof D!=='object')D=blank();D.notes=D.notes||{};D.hid=Array.isArray(D.hid)?D.hid:[];D.done=D.done||{};D.rate=D.rate&&typeof D.rate==='object'?D.rate:{};for(const k in D.done)if(D.done[k]&&!D.rate[k])D.rate[k]='v';D.done={};
  if(cur===profs[0].id&&!D._m){const o=ld(OLD);if(o&&typeof o==='object')Object.assign(D.done,o);D._m=1;saveP()}};
-const saveP=()=>sv(P+'p:'+cur,D);
+const saveP=()=>{const r=sv(P+'p:'+cur,D);window.cloudDirty&&cloudDirty();return r};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---- sanitizer for notes ---- */
@@ -3780,7 +3780,7 @@ document.addEventListener('selectionchange',()=>{const a=document.activeElement;
 const renderNotes=()=>qs.forEach(q=>{const ed=q.querySelector('.ed');ed.innerHTML=D.notes[q.id]?clean(D.notes[q.id]):'';q.querySelector('.nst').textContent=''});
 
 /* ---- profiles ---- */
-const renderAll=()=>{renderToc();renderNotes();applyHidden();window.inkAll&&setTimeout(()=>inkAll(true),0);window.tgCounts&&setTimeout(tgCounts,0);$('pfname').textContent=profs.find(p=>p.id===cur).name;$('pfs').innerHTML=profs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===cur?' selected':'')+'>'+esc(p.name)+'</option>').join('');$('pdel').disabled=profs.length<2};
+const renderAll=()=>{window.cloudResnap&&!window.__cloudQuiet&&cloudResnap();renderToc();renderNotes();applyHidden();window.inkAll&&setTimeout(()=>inkAll(true),0);window.tgCounts&&setTimeout(tgCounts,0);$('pfname').textContent=profs.find(p=>p.id===cur).name;$('pfs').innerHTML=profs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===cur?' selected':'')+'>'+esc(p.name)+'</option>').join('');$('pdel').disabled=profs.length<2};
 const switchP=id=>{cur=id;sv(P+'cur',cur);loadP();renderAll()};
 $('pfs').onchange=()=>switchP($('pfs').value);
 const msg=t=>{$('pmsg').textContent=t};const markBk=()=>{sv(P+'bk:'+cur,Date.now())};
@@ -3889,7 +3889,7 @@ ROUTE=route;addEventListener('hashchange',route);route();
  $('tuok').onclick=()=>{sv(P+'tut',1);tut.open=false;bk();tut.querySelector('summary').focus()};
  $('tugo').onclick=()=>{sv(P+'tut',1);location.hash='#'+(OPEN.length?OPEN.join('-'):'o1');setTimeout(()=>{setNav(true,false);const pf=document.querySelector('nav details.pf');pf.open=true;pf.scrollIntoView({block:'center'});pf.classList.add('flash');setTimeout(()=>pf.classList.remove('flash'),2500);pf.querySelector('summary').focus()},120)}}
 
-window.BF={get D(){return D},save:()=>saveP(),get cur(){return cur}};
+window.BF={get D(){return D},save:()=>saveP(),get cur(){return cur},get profs(){return profs},renderAll:()=>renderAll(),clean:h=>clean(h),saveQuiet:()=>sv(P+'p:'+cur,D)};
 
 }</script><style>
 .cz-on .cz{background:var(--ink);color:transparent;border-radius:4px;cursor:pointer;box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 3px;transition:background .25s,color .25s;user-select:none;outline-offset:2px}
@@ -4425,5 +4425,102 @@ const finish=timeUp=>{stopT();S.done=true;const n=S.l.length;const ok=S.l.filter
 document.addEventListener('keydown',e=>{if($('quiz').hidden||!S||e.target.closest('input,textarea'))return;const k=e.key.toUpperCase();const i='1234ABCD'.indexOf(k);if(i>=0){const b=document.querySelectorAll('#quiz .qopt')[i%4];if(b&&!b.disabled){e.preventDefault();b.click()}}});
 window.quizRoute=h=>{scrollTo(0,0);if(h==='drill')return drillSetup();if(h==='test')return testSetup();stopT();S=null;hub()};
 window.quizClean=o=>{if(!o||typeof o!=='object')return null;const r={st:{},hist:[]};if(o.st&&typeof o.st==='object')for(const k in o.st){const v=o.st[k];if(/^[\w-]{1,40}$/.test(k)&&v&&typeof v==='object')r.st[k]={ok:+v.ok||0,bad:+v.bad||0,last:v.last===1?1:0}}if(Array.isArray(o.hist))r.hist=o.hist.slice(-50).filter(x=>x&&isFinite(x.p)&&isFinite(x.m)).map(x=>({d:+x.d||0,p:+x.p,m:+x.m,s:+x.s||0}));return r};
+})();</script>
+<style>
+#cloudbox{margin:8px 0}#cloudbox summary .cst{font-weight:400;color:var(--mu);font-size:13px;margin-left:auto}
+#cloudbox .cb{display:grid;gap:8px;padding:8px 2px 4px}
+#cloudbox input{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);width:100%}
+#cloudbox .cr{display:flex;gap:6px;flex-wrap:wrap}#cloudbox .cr button{flex:1 1 auto;width:auto!important;margin:0!important;min-height:38px;font-size:14px!important;padding:6px 10px}
+#cloudbox .cm{font-size:13px;color:var(--mu);margin:0}#cloudbox .ce{color:var(--rx)}
+#cloudbox .cdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--mu);margin-right:6px;vertical-align:1px}
+#cloudbox .cdot.on{background:var(--rv)}#cloudbox .cdot.busy{background:var(--rm)}#cloudbox .cdot.err{background:var(--rx)}
+#cloudbox .cq{background:var(--sf);border-radius:10px;padding:10px;display:grid;gap:6px}
+</style>
+<script>(()=>{const $=i=>document.getElementById(i);
+const SB='https://djlitkayohggnoqdgyal.supabase.co',KEY='sb_publishable_F21COQWgK-SXELUMdbqctg_Xxp-FpYL',GH='https://hochyc.github.io/Appka-v-pracky-testy/';
+const AVAIL=window.__CLOUD_FORCE||/(^|\.)github\.io$/.test(location.hostname);
+const ls={g:k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+/* ---------- UI ---------- */
+const host=document.querySelector('#ntb .pf');if(!host)return;
+const box=document.createElement('details');box.className='pf';box.id='cloudbox';box.innerHTML='<summary>☁ Cloud <span class="cst" id="cst"></span></summary><div class="cb" id="cbody"></div>';host.parentNode.insertBefore(box,host);
+const el=(tag,cls,txt)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e};
+const btn=(txt,fn,pri)=>{const b=el('button',pri?'pri':'',txt);b.type='button';b.onclick=fn;return b};
+let state='off',lastSync=0,errMsg='',pending=null;
+const tm=t=>t?new Date(t).toLocaleTimeString('cs-CZ',{hour:'2-digit',minute:'2-digit'}):'';
+const stTxt=()=>!AVAIL?'jen na GitHub verzi':!S?'nepřihlášeno':state==='busy'?'ukládám…':state==='err'?'chyba':state==='other'?'jiný profil':'uloženo'+(lastSync?' '+tm(lastSync):'');
+const paint=()=>{$('cst').textContent=stTxt();const b=$('cbody');b.replaceChildren();
+ if(!AVAIL){const p=el('p','cm','Ukládání do cloudu (přihlášení e-mailem, stejná data na všech zařízeních) funguje ve verzi stránky na GitHubu: ');const a=el('a',null,'otevřít verzi s cloudem');a.href=GH;a.target='_blank';a.rel='noopener';p.append(a,'. Tady se data ukládají jen do tohoto prohlížeče.');b.append(p);return}
+ if(!S){const em=el('input');em.type='email';em.id='cem';em.autocomplete='email';em.placeholder='E-mail';em.setAttribute('aria-label','E-mail');
+  const pw=el('input');pw.type='password';pw.id='cpw';pw.autocomplete='current-password';pw.placeholder='Heslo (aspoň 6 znaků)';pw.setAttribute('aria-label','Heslo');
+  const r=el('div','cr');r.append(btn('Přihlásit',()=>auth('login',em.value,pw.value),true),btn('Vytvořit účet',()=>auth('signup',em.value,pw.value)));
+  b.append(em,pw,r);if(errMsg)b.append(el('p','cm ce',errMsg));
+  b.append(el('p','cm','Po přihlášení se poznámky, hodnocení, kresby, skryté body a výsledky testů ukládají do cloudu (Supabase, server v EU) a jsou stejné na všech vašich zařízeních. Vidíte je jen vy. Bez přihlášení vše funguje jako dosud, jen v tomto prohlížeči.'));
+  pw.addEventListener('keydown',e=>{if(e.key==='Enter')auth('login',em.value,pw.value)});return}
+ const dot=el('span','cdot '+(state==='busy'?'busy':state==='err'?'err':state==='other'?'':'on'));const who=el('p','cm');who.append(dot,'Přihlášen: ',el('b',null,S.user.email||''));b.append(who);
+ const prof=BF.profs.find(p=>p.id===bound());
+ if(state==='other'){b.append(el('p','cm','Cloud je propojený s profilem „'+(prof?prof.name:'?')+'“. Ostatní profily se ukládají jen do tohoto zařízení.'));const r=el('div','cr');r.append(btn('Přepnout na „'+(prof?prof.name:'')+'“',()=>{const s=$('pfs');if(s&&prof){s.value=prof.id;s.dispatchEvent(new Event('change'))}}),btn('Propojit tento profil',()=>{bind(BF.cur,true)}));b.append(r)}
+ else b.append(el('p','cm','Profil „'+(prof?prof.name:'')+'“ se synchronizuje'+(lastSync?', naposledy v '+tm(lastSync):'')+'.'));
+ if(pending)b.append(pending);
+ if(errMsg)b.append(el('p','cm ce',errMsg));
+ const r=el('div','cr');r.append(btn('Synchronizovat teď',()=>sync(true)),btn('Odhlásit',logout));b.append(r)};
+/* ---------- auth ---------- */
+let S=ls.g('bf:sb');
+const hdr=(json=true)=>{const h={apikey:KEY};if(S)h.Authorization='Bearer '+S.access_token;if(json)h['Content-Type']='application/json';return h};
+const setS=d=>{S={access_token:d.access_token,refresh_token:d.refresh_token,expires_at:Date.now()+((d.expires_in||3600)-60)*1000,user:{id:d.user&&d.user.id,email:d.user&&d.user.email}};ls.s('bf:sb',S)};
+const errText=(j,st)=>{const m=(j&&(j.error_description||j.msg||j.message||j.error))||'';if(/invalid login|invalid_credentials/i.test(m))return 'Nesprávný e-mail nebo heslo.';if(/already registered|already exists/i.test(m))return 'Účet s tímto e-mailem už existuje, přihlaste se.';if(/not confirmed/i.test(m))return 'E-mail ještě není potvrzený. V Supabase je zapnuté potvrzování e-mailem.';if(/password/i.test(m)&&/6/.test(m))return 'Heslo musí mít aspoň 6 znaků.';if(st===429)return 'Příliš mnoho pokusů, zkuste to za chvíli.';return m||('Chyba spojení ('+st+').')};
+const auth=async(mode,email,pw)=>{email=String(email||'').trim();errMsg='';if(!/^\S+@\S+\.\S+$/.test(email)){errMsg='Zadejte platný e-mail.';paint();return}if(String(pw||'').length<6){errMsg='Heslo musí mít aspoň 6 znaků.';paint();return}
+ state='busy';paint();
+ try{const url=mode==='signup'?SB+'/auth/v1/signup':SB+'/auth/v1/token?grant_type=password';const r=await fetch(url,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email,password:pw})});const j=await r.json().catch(()=>({}));
+  if(!r.ok){state='off';errMsg=errText(j,r.status);paint();return}
+  if(!j.access_token){state='off';errMsg='Účet je vytvořený, ale Supabase čeká na potvrzení e-mailem. Vypněte v Supabase „Confirm email“, nebo účet potvrďte.';paint();return}
+  setS(j);state='ok';await firstLink()}catch(e){state='off';errMsg='Nepodařilo se spojit se serverem. Jste online?';paint()}};
+const refresh=async()=>{if(!S)return false;if(Date.now()<S.expires_at)return true;try{const r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:S.refresh_token})});const j=await r.json().catch(()=>({}));if(!r.ok||!j.access_token){if(r.status>=400&&r.status<500){S=null;ls.d('bf:sb');errMsg='Přihlášení vypršelo, přihlaste se znovu.';paint()}return false}setS(j);return true}catch(e){return false}};
+const logout=async()=>{try{if(S)await fetch(SB+'/auth/v1/logout',{method:'POST',headers:hdr()})}catch(e){}S=null;ls.d('bf:sb');state='off';errMsg='';pending=null;paint()};
+/* ---------- data mapping ---------- */
+const bound=()=>S?ls.g('bf:cloudprof:'+S.user.id):null;
+const D=()=>{const d=BF.D;d._ts=d._ts&&typeof d._ts==='object'?d._ts:{};return d};
+const entries=()=>{const d=BF.D,o={};for(const k in d.notes||{})if(d.notes[k])o['n:'+k]=d.notes[k];for(const k in d.ink||{})o['i:'+k]=d.ink[k];for(const k in d.rate||{})if(d.rate[k])o['r:'+k]=d.rate[k];o.hid=d.hid||[];o.quiz=d.quiz||{st:{},hist:[]};return o};
+const apply=(k,v)=>{const d=BF.D;const m=/^([nir]):(o\d{1,3})$/.exec(k);
+ if(m){const id=m[2];if(m[1]==='n'){d.notes=d.notes||{};if(typeof v==='string'&&v)d.notes[id]=BF.clean(v).slice(0,200000);else delete d.notes[id]}
+  else if(m[1]==='i'){d.ink=d.ink||{};const c=v&&window.inkClean?inkClean(v):null;if(c)d.ink[id]=c;else delete d.ink[id]}
+  else{d.rate=d.rate||{};if(['v','m','x'].includes(v))d.rate[id]=v;else delete d.rate[id]}return true}
+ if(k==='hid'){d.hid=Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,5000):[];return true}
+ if(k==='quiz'){const c=window.quizClean?quizClean(v):null;d.quiz=c||{st:{},hist:[]};return true}return false};
+let snap={};const takeSnap=window.cloudResnap=()=>{const e=entries();snap={};for(const k in e)snap[k]=JSON.stringify(e[k])};
+/* ---------- sync ---------- */
+let queue=new Set(),busy=false,tmr=0;
+window.cloudDirty=()=>{if(window.__cloudQuiet)return;const d=D(),e=entries(),now=Date.now();for(const k in e){const j=JSON.stringify(e[k]);if(snap[k]!==j){snap[k]=j;d._ts[k]=now;queue.add(k)}}for(const k in snap)if(!(k in e)){delete snap[k];d._ts[k]=now;queue.add(k)}
+ window.__cloudQuiet=1;BF.saveQuiet();window.__cloudQuiet=0;if(S&&bound()===BF.cur&&queue.size){clearTimeout(tmr);tmr=setTimeout(()=>sync(false),1200)}};
+const push=async()=>{if(!queue.size)return true;const e=entries(),d=D();const keys=[...queue];const rows=keys.map(k=>({key:k,value:k in e?e[k]:null,updated_at:new Date(d._ts[k]||Date.now()).toISOString()}));
+ for(let i=0;i<rows.length;i+=200){const r=await fetch(SB+'/rest/v1/user_data?on_conflict=user_id,key',{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+200))});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||('HTTP '+r.status))}}
+ keys.forEach(k=>queue.delete(k));return true};
+const pull=async(all)=>{const lp=all?0:(ls.g('bf:cloudpull:'+S.user.id)||0);let url=SB+'/rest/v1/user_data?select=key,value,updated_at&order=updated_at.asc&limit=5000';if(lp)url+='&updated_at=gt.'+encodeURIComponent(new Date(lp-5000).toISOString());
+ const r=await fetch(url,{headers:hdr(false)});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||('HTTP '+r.status))}return r.json()};
+const merge=(rows,prefer)=>{const d=D();let ch=false,mx=0;for(const row of rows){const ts=Date.parse(row.updated_at)||0;mx=Math.max(mx,ts);const lt=d._ts[row.key]||0;
+  if(prefer==='cloud'||(prefer!=='local'&&ts>lt)){if(apply(row.key,row.value)){d._ts[row.key]=ts;queue.delete(row.key);ch=true}}}
+ return {ch,mx}};
+const sync=async(manual)=>{if(!S||busy)return;if(bound()!==BF.cur){state='other';paint();return}busy=true;state='busy';errMsg='';paint();
+ try{if(!await refresh())throw new Error('auth');const rows=await pull(false);const {ch,mx}=merge(rows);if(ch){window.__cloudQuiet=1;BF.saveQuiet();BF.renderAll();window.__cloudQuiet=0}takeSnap();
+  await push();if(mx||rows.length)ls.s('bf:cloudpull:'+S.user.id,Math.max(mx,ls.g('bf:cloudpull:'+S.user.id)||0));lastSync=Date.now();state='ok'}
+ catch(e){state='err';errMsg=e.message==='auth'?'Přihlášení vypršelo.':/relation|user_data|does not exist|42P01/i.test(e.message)?'V Supabase chybí tabulka user_data (krok s SQL).':'Synchronizace se nepovedla: '+e.message+'. Data zůstávají v tomto zařízení.'}
+ busy=false;paint()};
+const hasLocal=()=>{const d=BF.D;return Object.keys(d.notes||{}).length||Object.keys(d.ink||{}).length||Object.keys(d.rate||{}).length||(d.hid||[]).length||((d.quiz||{}).hist||[]).length};
+const bind=async(pid,ask)=>{ls.s('bf:cloudprof:'+S.user.id,pid);await firstLink(true)};
+const firstLink=async(force)=>{if(!S)return;if(!force&&bound()){paint();if(bound()===BF.cur)return sync();state='other';paint();return}
+ state='busy';paint();let rows;try{await refresh();rows=await pull(true)}catch(e){state='err';errMsg='Nepodařilo se načíst data z cloudu: '+e.message;paint();return}
+ const go=async prefer=>{pending=null;ls.s('bf:cloudprof:'+S.user.id,BF.cur);const d=D();const {mx}=merge(rows,prefer);
+  window.__cloudQuiet=1;BF.saveQuiet();BF.renderAll();window.__cloudQuiet=0;
+  const e=entries(),rk=new Set(rows.map(r=>r.key));snap={};for(const k in e){snap[k]=JSON.stringify(e[k]);if(prefer==='local'||!rk.has(k))queue.add(k)}if(prefer==='local')rows.forEach(r=>{if(!(r.key in e))queue.add(r.key)});
+  ls.s('bf:cloudpull:'+S.user.id,mx||0);busy=false;await sync()};
+ if(!rows.length||!hasLocal()){await go(rows.length?'cloud':'merge');return}
+ const q=el('div','cq');q.append(el('p','cm','V cloudu už nějaká data máte a v tomto profilu také. Co s nimi?'));
+ const r=el('div','cr');r.append(btn('Sloučit (doporučeno)',()=>go('merge'),true),btn('Použít jen cloud',()=>go('cloud')),btn('Přepsat cloud tímto zařízením',()=>go('local')));q.append(r,el('p','cm','Sloučit: spojí obojí; když je stejná otázka na obou místech, platí novější úprava.'));
+ pending=q;state='ok';paint()};
+/* ---------- lifecycle ---------- */
+if(AVAIL&&S){takeSnap();setTimeout(()=>firstLink(),300)}else takeSnap();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+addEventListener('online',()=>sync());setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='pfs')setTimeout(()=>{takeSnap();if(S){state=bound()===BF.cur?'ok':'other';paint();if(state==='ok')sync()}},50)});
+paint();
 })();</script>
 </body></html>
