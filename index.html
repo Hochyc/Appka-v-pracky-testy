@@ -4457,9 +4457,9 @@ const paint=()=>{$('cst').textContent=stTxt();const b=$('cbody');b.replaceChildr
   b.append(el('p','cm','Po přihlášení se poznámky, hodnocení, kresby, skryté body a výsledky testů ukládají do cloudu (Supabase, server v EU) a jsou stejné na všech vašich zařízeních. Vidíte je jen vy. Bez přihlášení vše funguje jako dosud, jen v tomto prohlížeči.'));
   pw.addEventListener('keydown',e=>{if(e.key==='Enter')auth('login',em.value,pw.value)});return}
  const dot=el('span','cdot '+(state==='busy'?'busy':state==='err'?'err':state==='other'?'':'on'));const who=el('p','cm');who.append(dot,'Přihlášen: ',el('b',null,S.user.email||''));b.append(who);
- const prof=BF.profs.find(p=>p.id===bound());
+ const prof=BF.profs.find(p=>p.id===(bound()||BF.cur));
  if(state==='other'){b.append(el('p','cm','Cloud je propojený s profilem „'+(prof?prof.name:'?')+'“. Ostatní profily se ukládají jen do tohoto zařízení.'));const r=el('div','cr');r.append(btn('Přepnout na „'+(prof?prof.name:'')+'“',()=>{const s=$('pfs');if(s&&prof){s.value=prof.id;s.dispatchEvent(new Event('change'))}}),btn('Propojit tento profil',()=>{bind(BF.cur,true)}));b.append(r)}
- else b.append(el('p','cm','Profil „'+(prof?prof.name:'')+'“ se synchronizuje'+(lastSync?', naposledy v '+tm(lastSync):'')+'.'));
+ else if(state!=='err')b.append(el('p','cm','Profil „'+(prof?prof.name:'')+'“ se synchronizuje'+(lastSync?', naposledy v '+tm(lastSync):'')+'.'));
  if(pending)b.append(pending);
  if(errMsg)b.append(el('p','cm ce',errMsg));
  const r=el('div','cr');r.append(btn('Synchronizovat teď',()=>sync(true)),btn('Odhlásit',logout));b.append(r)};
@@ -4492,18 +4492,23 @@ let queue=new Set(),busy=false,tmr=0;
 window.cloudDirty=()=>{if(window.__cloudQuiet)return;const d=D(),e=entries(),now=Date.now();for(const k in e){const j=JSON.stringify(e[k]);if(snap[k]!==j){snap[k]=j;d._ts[k]=now;queue.add(k)}}for(const k in snap)if(!(k in e)){delete snap[k];d._ts[k]=now;queue.add(k)}
  window.__cloudQuiet=1;BF.saveQuiet();window.__cloudQuiet=0;if(S&&bound()===BF.cur&&queue.size){clearTimeout(tmr);tmr=setTimeout(()=>sync(false),1200)}};
 const push=async()=>{if(!queue.size)return true;const e=entries(),d=D();const keys=[...queue];const rows=keys.map(k=>({key:k,value:k in e?e[k]:null,updated_at:new Date(d._ts[k]||Date.now()).toISOString()}));
- for(let i=0;i<rows.length;i+=200){const r=await fetch(SB+'/rest/v1/user_data?on_conflict=user_id,key',{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+200))});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||('HTTP '+r.status))}}
+ for(let i=0;i<rows.length;i+=200){const r=await fetch(SB+'/rest/v1/user_data?on_conflict=user_id,key',{method:'POST',headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify(rows.slice(i,i+200))});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(/permission denied/i.test(j.message||'')?'Supabase nepovolil přístup k tabulce user_data (chybí GRANT pro roli authenticated)':(j.message||('HTTP '+r.status)))}}
  keys.forEach(k=>queue.delete(k));return true};
 const pull=async(all)=>{const lp=all?0:(ls.g('bf:cloudpull:'+S.user.id)||0);let url=SB+'/rest/v1/user_data?select=key,value,updated_at&order=updated_at.asc&limit=5000';if(lp)url+='&updated_at=gt.'+encodeURIComponent(new Date(lp-5000).toISOString());
- const r=await fetch(url,{headers:hdr(false)});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(j.message||('HTTP '+r.status))}return r.json()};
+ const r=await fetch(url,{headers:hdr(false)});if(!r.ok){const j=await r.json().catch(()=>({}));throw new Error(/permission denied/i.test(j.message||'')?'Supabase nepovolil přístup k tabulce user_data (chybí GRANT pro roli authenticated)':(j.message||('HTTP '+r.status)))}return r.json()};
 const merge=(rows,prefer)=>{const d=D();let ch=false,mx=0;for(const row of rows){const ts=Date.parse(row.updated_at)||0;mx=Math.max(mx,ts);const lt=d._ts[row.key]||0;
   if(prefer==='cloud'||(prefer!=='local'&&ts>lt)){if(apply(row.key,row.value)){d._ts[row.key]=ts;queue.delete(row.key);ch=true}}}
  return {ch,mx}};
-const sync=async(manual)=>{if(!S||busy)return;if(bound()!==BF.cur){state='other';paint();return}busy=true;state='busy';errMsg='';paint();
- try{if(!await refresh())throw new Error('auth');const rows=await pull(false);const {ch,mx}=merge(rows);if(ch){window.__cloudQuiet=1;BF.saveQuiet();BF.renderAll();window.__cloudQuiet=0}takeSnap();
+let fullDone=false,again=false;
+const sync=async(manual)=>{if(!S)return;if(busy){again=true;return}if(!bound())return firstLink(true);if(bound()!==BF.cur){state='other';paint();return}busy=true;state='busy';errMsg='';paint();
+ try{if(!await refresh())throw new Error('auth');const full=manual||!fullDone;const rows=await pull(full);const {ch,mx}=merge(rows);
+  if(full){const d=D(),rm={};rows.forEach(r=>rm[r.key]=r);const e=entries(),now=Date.now();
+   for(const k in e){if(!d._ts[k])d._ts[k]=now;const r=rm[k];if(!r||(Date.parse(r.updated_at)<d._ts[k]&&JSON.stringify(r.value)!==JSON.stringify(e[k])))queue.add(k)}
+   for(const k in d._ts)if(!(k in e)){const r=rm[k];if(r&&r.value!=null&&Date.parse(r.updated_at)<d._ts[k])queue.add(k)}
+   fullDone=true}if(ch){window.__cloudQuiet=1;BF.saveQuiet();BF.renderAll();window.__cloudQuiet=0}takeSnap();
   await push();if(mx||rows.length)ls.s('bf:cloudpull:'+S.user.id,Math.max(mx,ls.g('bf:cloudpull:'+S.user.id)||0));lastSync=Date.now();state='ok'}
  catch(e){state='err';errMsg=e.message==='auth'?'Přihlášení vypršelo.':/relation|user_data|does not exist|42P01/i.test(e.message)?'V Supabase chybí tabulka user_data (krok s SQL).':'Synchronizace se nepovedla: '+e.message+'. Data zůstávají v tomto zařízení.'}
- busy=false;paint()};
+ busy=false;paint();if(again||(queue.size&&state==='ok')){again=false;clearTimeout(tmr);tmr=setTimeout(()=>sync(false),800)}};
 const hasLocal=()=>{const d=BF.D;return Object.keys(d.notes||{}).length||Object.keys(d.ink||{}).length||Object.keys(d.rate||{}).length||(d.hid||[]).length||((d.quiz||{}).hist||[]).length};
 const bind=async(pid,ask)=>{ls.s('bf:cloudprof:'+S.user.id,pid);await firstLink(true)};
 const firstLink=async(force)=>{if(!S)return;if(!force&&bound()){paint();if(bound()===BF.cur)return sync();state='other';paint();return}
@@ -4518,9 +4523,11 @@ const firstLink=async(force)=>{if(!S)return;if(!force&&bound()){paint();if(bound
  pending=q;state='ok';paint()};
 /* ---------- lifecycle ---------- */
 if(AVAIL&&S){takeSnap();setTimeout(()=>firstLink(),300)}else takeSnap();
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync()});
+const flush=()=>{if(!S||!queue.size||bound()!==BF.cur)return;try{const e=entries(),d=D();const rows=[...queue].map(k=>({key:k,value:k in e?e[k]:null,updated_at:new Date(d._ts[k]||Date.now()).toISOString()}));const body=JSON.stringify(rows);if(body.length>60000)return;
+ fetch(SB+'/rest/v1/user_data?on_conflict=user_id,key',{method:'POST',keepalive:true,headers:{...hdr(),Prefer:'resolution=merge-duplicates,return=minimal'},body})}catch(e){}};
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sync();else flush()});addEventListener('pagehide',flush);
 addEventListener('online',()=>sync());setInterval(()=>{if(document.visibilityState==='visible')sync()},60000);
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='pfs')setTimeout(()=>{takeSnap();if(S){state=bound()===BF.cur?'ok':'other';paint();if(state==='ok')sync()}},50)});
 paint();
 })();</script>
-</body></html>
+<div id="verze" title="Verze souboru">v24 · 22.12. 17:47</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
