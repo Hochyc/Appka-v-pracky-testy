@@ -5611,7 +5611,7 @@ $('toc').addEventListener('click',e=>{if(e.target.closest('a')&&innerWidth<900)s
 const setNav=(o,save)=>{document.body.classList.toggle('navc',!o);$('ntog').setAttribute('aria-expanded',o);$('ntog').textContent=o?'‹':'›';$('ntog').title=o?'Skrýt panel':'Zobrazit panel';$('nbd').hidden=!(o&&innerWidth<900);if(save)sv(P+'nav',o)};
 $('ntog').onclick=()=>setNav(document.body.classList.contains('navc'),innerWidth>=900);$('nbd').onclick=()=>setNav(false);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&innerWidth<900&&!document.body.classList.contains('navc'))setNav(false)});
-setNav(innerWidth>=900?ld(P+'nav')!==false:false);
+setNav(innerWidth>=700);
 ROUTE=route;addEventListener('hashchange',route);route();
 /* ---- tutorial ---- */
 {const tut=$('tut');tut.open=!ld(P+'tut');
@@ -6587,4 +6587,4 @@ if(location.hash==='#tahaky'){$('home').hidden=$('pick').hidden=$('study').hidde
 </style>
 <script>(()=>{const ob=document.getElementById('bt');if(!ob)return;ob.addEventListener('click',()=>setTimeout(()=>{const on=ob.getAttribute('aria-pressed')==='true'||/Sbalit/i.test(ob.textContent);document.querySelectorAll('.chy details').forEach(d=>d.open=on)},0))})();
 /* tisk: otevřít chytáky */addEventListener('beforeprint',()=>{document.querySelectorAll('.chy details:not([open])').forEach(d=>{d.open=true;d.dataset.po=1})});addEventListener('afterprint',()=>{document.querySelectorAll('.chy details[data-po]').forEach(d=>{d.open=false;delete d.dataset.po})});</script>
-<div id="verze" title="Verze souboru">v73 · 23.12. 17:00</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v74 · 23.12. 17:45</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
