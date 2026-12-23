@@ -175,7 +175,7 @@ dialog#fgd{border:0;border-radius:16px;padding:0;max-width:min(860px,96vw);width
 <div><span class="lgs"><b>Moje poznámky</b></span><p>Na konci každé otázky. Ukládají se samy do vašeho profilu; formátování přes lištu nebo zkratky (tlačítko ?).</p></div>
 <div><span class="lgs"><span style="background:var(--ink);color:transparent;border-radius:4px;padding:0 3px">pojem</span></span><p>Režim opakování (tlačítko v panelu): klíčové pojmy jsou zakryté, kliknutím je odkryjete. Hodí se na rychlé zopakování, až výpisky umíte.</p></div>
 <div><span class="lgs"><b>✎ Kreslit</b></span><p>Režim v panelu: perem, zvýrazňovačem, tvary a textem kreslíte přímo do výpisků; na konci otázky si můžete přidat prázdné místo na náčrt. Kresby se ukládají do profilu a do zálohy.</p></div>
-<div><span class="lgs"><b>Upravit výpisky</b></span><p>Režim v panelu, ve kterém křížkem skryjete body, které nepotřebujete, a šipkou je vrátíte.</p></div>
+<div><span class="lgs"><b>Upravit výpisky</b></span><p>Režim v panelu: křížkem skryjete body, tužkou je přepíšete, plusem přidáte vlastní a hvězdičkou ☆ označíte důležité. Tlačítko s hvězdou v liště pak ztlumí vše kromě důležitých bodů a vzorců.</p></div>
 </div></details>
 </header>
 <button id="ntog" type="button" aria-controls="snav" aria-expanded="true" title="Skrýt panel">‹</button><div id="nbd" hidden></div><div class="wrap"><nav id="snav" aria-label="Obsah"><div class="ntop"><input type="search" id="hl" placeholder="Hledat ve výpiscích" aria-label="Hledat ve výpiscích"><div id="cnt" aria-live="polite"></div><div class="seg" role="group" aria-label="Pořadí otázek"><button id="ob1" aria-pressed="true">Podle témat</button><button id="ob2" aria-pressed="false">Podle mapy</button><button id="ob3" aria-pressed="false">Vlastní</button></div></div><ol id="toc"></ol><div id="ntools"><button type="button" id="ntt" class="ntt" aria-expanded="true" aria-controls="ntb">Funkce</button><div id="ntb"><div class="ntg"><button id="bink" aria-pressed="false">Kreslit do výpisků</button><button id="bcz" aria-pressed="false">Režim opakování (zakrýt pojmy)</button><button id="be" aria-pressed="false">Upravit výpisky (přepsat, přidat, skrýt body)</button><button id="bpdf" type="button">Stáhnout jako PDF</button><button id="bs" aria-pressed="false">Rozbalit všechny zdroje</button><button id="bt">Rozbalit odpovědi testů</button></div><div class="thm" role="group" aria-label="Vzhled stránky"><span>Vzhled</span><button type="button" data-th="auto">Podle zařízení</button><button type="button" data-th="light">☀ Světlý</button><button type="button" data-th="dark">☾ Tmavý</button></div>
@@ -6246,7 +6246,7 @@ const logout=async()=>{try{if(S)await fetch(SB+'/auth/v1/logout',{method:'POST',
 /* ---------- data mapping ---------- */
 const bound=()=>S?ls.g('bf:cloudprof:'+S.user.id):null;
 const D=()=>{const d=BF.D;if(!d._ts||typeof d._ts!=='object')d._ts={};if(!d._rs||typeof d._rs!=='object')d._rs={};return d};
-const entries=()=>{const d=BF.D,o={};for(const k in d.notes||{})if(d.notes[k])o['n:'+k]=d.notes[k];for(const k in d.ink||{})o['i:'+k]=d.ink[k];for(const k in d.rate||{})if(d.rate[k])o['r:'+k]=d.rate[k];for(const k in d.ed||{})if(d.ed[k])o['e:'+k]=d.ed[k];o.hid=d.hid||[];o.quiz=d.quiz||{st:{},hist:[]};return o};
+const entries=()=>{const d=BF.D,o={};for(const k in d.notes||{})if(d.notes[k])o['n:'+k]=d.notes[k];for(const k in d.ink||{})o['i:'+k]=d.ink[k];for(const k in d.rate||{})if(d.rate[k])o['r:'+k]=d.rate[k];for(const k in d.ed||{})if(d.ed[k])o['e:'+k]=d.ed[k];o.hid=d.hid||[];o.imp=d.imp||[];o.quiz=d.quiz||{st:{},hist:[]};return o};
 const isDel=v=>v==null||(typeof v==='object'&&!Array.isArray(v)&&v._del===1);
 const apply=(k,v)=>{const d=BF.D;if(isDel(v))v=null;const m=/^([nire]):(o\d{1,3})$/.exec(k);
  if(m){const id=m[2];if(m[1]==='n'){d.notes=d.notes||{};if(typeof v==='string'&&v)d.notes[id]=BF.clean(v).slice(0,200000);else delete d.notes[id]}
@@ -6254,6 +6254,7 @@ const apply=(k,v)=>{const d=BF.D;if(isDel(v))v=null;const m=/^([nire]):(o\d{1,3}
   else if(m[1]==='e'){d.ed=d.ed||{};const c=v&&window.edClean?edClean(v):null;if(c)d.ed[id]=c;else delete d.ed[id]}
   else{d.rate=d.rate||{};if(['v','m','x'].includes(v))d.rate[id]=v;else delete d.rate[id]}return true}
  if(k==='hid'){d.hid=Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,5000):[];return true}
+ if(k==='imp'){d.imp=Array.isArray(v)?v.filter(x=>typeof x==='string'&&x.length<60).slice(0,5000):[];return true}
  if(k==='quiz'){const c=v&&window.quizClean?quizClean(v):null;d.quiz=c||{st:{},hist:[]};return true}return false};
 let snap={};const takeSnap=window.cloudResnap=()=>{const e=entries();snap={};for(const k in e)snap[k]=JSON.stringify(e[k])};
 const saveLocal=()=>{window.__cloudQuiet=1;try{BF.saveQuiet()}finally{window.__cloudQuiet=0}};
@@ -6424,12 +6425,12 @@ const save=id=>{const e=ED();if(e[id]&&!Object.keys(e[id].m).length&&!e[id].a.le
 const ORIG=new Map();
 const isTop=el=>!el.closest('.t,figure,.fxw,dialog,.uform');
 const btn=(c,t,lbl)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.setAttribute('aria-label',lbl);b.title=lbl;return b};
-const ctrls=li=>{if(li.querySelector(':scope > .he'))return;const hb=li.querySelector(':scope > .hb');const he=btn('he','✎','Přepsat bod'),ha=btn('ha','+','Přidat bod pod tento');if(hb)hb.after(he,ha);else li.append(he,ha)};
-const plain=li=>{const c=li.cloneNode(true);c.querySelectorAll('.s,.hb,.he,.ha,.ubg,ul,ol,.uform').forEach(x=>x.remove());return inl(c.innerHTML.replace(/\s+/g,' ')).trim()};
+const ctrls=li=>{if(!li.querySelector(':scope > .hst')){const st=btn('hst','☆','Označit jako důležité');const hb0=li.querySelector(':scope > .hb');if(hb0)hb0.before(st);else li.append(st)}if(li.querySelector(':scope > .he'))return;const hb=li.querySelector(':scope > .hb');const he=btn('he','✎','Přepsat bod'),ha=btn('ha','+','Přidat bod pod tento');if(hb)hb.after(he,ha);else li.append(he,ha)};
+const plain=li=>{const c=li.cloneNode(true);c.querySelectorAll('.s,.hst,.hb,.he,.ha,.ubg,ul,ol,.uform').forEach(x=>x.remove());return inl(c.innerHTML.replace(/\s+/g,' ')).trim()};
 const lists=q=>[...q.querySelectorAll('ul,ol')].filter(l=>!l.classList.contains('ubw')&&isTop(l)&&!l.closest('li.ub'));
 const heads=q=>[...q.querySelectorAll(':scope > h3, :scope > h4')];
 const secEnd=h=>{let e=h,n=h.nextElementSibling;while(n&&!/^H[234]$/.test(n.tagName)&&!n.matches('.hc,.nb,.rb,.w,.t,details.w,footer')){e=n;n=n.nextElementSibling}return e};
-const userLi=(a)=>{const li=document.createElement('li');li.className='ub';li.dataset.u=a.i;li.innerHTML='<span class="ut">'+fmt(a.t)+'</span><span class="ubg">vlastní</span>';li.append(btn('he','✎','Upravit vlastní bod'),btn('ha','+','Přidat bod pod tento'));return li};
+const userLi=(a)=>{const li=document.createElement('li');li.className='ub';li.dataset.u=a.i;li.innerHTML='<span class="ut">'+fmt(a.t)+'</span><span class="ubg">vlastní</span>';li.append(btn('hst','☆','Označit jako důležité'),btn('he','✎','Upravit vlastní bod'),btn('ha','+','Přidat bod pod tento'));return li};
 const render=q=>{
  q.querySelectorAll('.uform').forEach(f=>{const li=f.closest('li');if(li&&li.classList.contains('unew'))li.remove()});
  q.querySelectorAll('li.ub,ul.ubw,.uadd').forEach(x=>x.remove());
@@ -6437,8 +6438,8 @@ const render=q=>{
  q.querySelectorAll('li[data-k]').forEach(li=>{if(isTop(li))ctrls(li)});
  const e=(BF.D.ed||{})[q.id];
  if(e){for(const k in e.m){const li=q.querySelector('li[data-k="'+CSS.escape(k)+'"]');if(!li)continue;if(!ORIG.has(li))ORIG.set(li,li.innerHTML);
-   const keep=[...li.querySelectorAll(':scope > .s,:scope > .hb,:scope > .he,:scope > .ha,:scope > ul,:scope > ol')];li.innerHTML='<span class="ut">'+fmt(e.m[k])+'</span> ';
-   const s=keep.filter(x=>x.classList.contains('s')),c=keep.filter(x=>/^(hb|he|ha)$/.test(x.className)),sub=keep.filter(x=>/^(UL|OL)$/.test(x.tagName));
+   const keep=[...li.querySelectorAll(':scope > .s,:scope > .hst,:scope > .hb,:scope > .he,:scope > .ha,:scope > ul,:scope > ol')];li.innerHTML='<span class="ut">'+fmt(e.m[k])+'</span> ';
+   const s=keep.filter(x=>x.classList.contains('s')),c=keep.filter(x=>x.matches('.hst,.hb,.he,.ha')),sub=keep.filter(x=>/^(UL|OL)$/.test(x.tagName));
    li.append(...s);const g=document.createElement('span');g.className='ubg';g.textContent='upraveno';li.append(g,...c,...sub);li.classList.add('umod')}
   const last={},LS=lists(q);let pend=e.a.slice(),prog=true;
   while(pend.length&&prog){prog=false;const rest=[];
@@ -6557,7 +6558,7 @@ const vz=document.getElementById('verze');if(vz&&vz.parentNode===t)t.prepend(vz)
 <script>(()=>{const $=i=>document.getElementById(i),box=$('cheatb');if(!box)return;
 const qs=[...document.querySelectorAll('section.q')];
 const tg=n=>window.tgOf?tgOf(n):null;
-const strip=el=>{el.querySelectorAll('.hb,.he,.ha,.ubg,.s,.uadd').forEach(x=>x.remove());el.querySelectorAll('.cz').forEach(c=>c.replaceWith(...c.childNodes));el.querySelectorAll('mark').forEach(c=>c.replaceWith(...c.childNodes));el.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return el};
+const strip=el=>{el.querySelectorAll('.hst,.hb,.he,.ha,.ubg,.s,.uadd').forEach(x=>x.remove());el.querySelectorAll('.cz').forEach(c=>c.replaceWith(...c.childNodes));el.querySelectorAll('mark').forEach(c=>c.replaceWith(...c.childNodes));el.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return el};
 const data=()=>qs.map(q=>{const n=+q.id.slice(1),tl=q.querySelector('details.tl');let sum='';if(tl){const c=strip(tl.cloneNode(true));c.querySelector('summary')&&c.querySelector('summary').remove();sum=[...c.children].map(x=>x.innerHTML).join(' ')}
  const seen=new Set(),fx=[];q.querySelectorAll('.fxw > .fx').forEach(b=>{if(b.closest('.t,.ex')||seen.has(b.dataset.fx))return;seen.add(b.dataset.fx);fx.push(b.outerHTML)});
  return{n,id:q.id,t:q.dataset.t||'',sum,fx}}).sort((a,b)=>a.n-b.n);
@@ -6603,4 +6604,46 @@ if(location.hash==='#tahaky'){$('home').hidden=$('pick').hidden=$('study').hidde
 #inkb.drag{opacity:.82;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 @media (prefers-reduced-motion:reduce){#inkghost{transition:opacity .15s}}
 </style>
-<div id="verze" title="Verze souboru">v78 · 23.12. 17:50</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<style>
+:root{--fxc:#0f766e}html[data-theme=dark]{--fxc:#2dd4bf}@media(prefers-color-scheme:dark){html:not([data-theme=light]){--fxc:#2dd4bf}}
+.fx:not(.inl){border:1px solid color-mix(in srgb,var(--fxc) 55%,var(--ln))!important;border-left:4px solid var(--fxc)!important;background:color-mix(in srgb,var(--fxc) 7%,var(--bg))!important}
+.fx:not(.inl) .fxm{color:color-mix(in srgb,var(--fxc) 70%,var(--ink))}
+.fx:not(.inl) .fxh{color:var(--fxc)}
+.fx:not(.inl):hover{box-shadow:0 2px 14px color-mix(in srgb,var(--fxc) 30%,transparent)!important}
+.fx.inl{border-color:color-mix(in srgb,var(--fxc) 50%,transparent)!important;background:color-mix(in srgb,var(--fxc) 10%,transparent)!important;color:color-mix(in srgb,var(--fxc) 75%,var(--ink))!important}
+.hst{display:none;width:26px;height:26px;margin-left:8px;border:1px solid var(--ln);border-radius:50%;background:var(--bg);color:#d29922;font:600 15px/1 system-ui;cursor:pointer;vertical-align:middle;align-items:center;justify-content:center;padding:0}
+.edit .hst,li.imp>.hst{display:inline-flex}
+@media(hover:hover){section.q li:hover>.hst{display:inline-flex}}
+.hst:hover{border-color:#d29922;background:color-mix(in srgb,#d29922 14%,var(--bg))}
+li.imp>.hst{border-color:#d29922;background:#d29922;color:#fff}
+li.imp{background:color-mix(in srgb,#d29922 13%,transparent);box-shadow:-6px 0 0 color-mix(in srgb,#d29922 13%,transparent),inset 3px 0 0 #d29922;border-radius:0 6px 6px 0;padding:2px 6px 2px 8px;margin-left:-8px}
+li.imp::marker{color:#d29922}
+.hid>.hst{display:none!important}
+body.imp-only section.q li:not(.imp):not(:has(.imp)):not(:has(.fx)){opacity:.2}
+body.imp-only section.q>:is(p,div.scroll,figure,.fg,.ex,details,.t,.chy,.w,p.src,.nb,.rb,.hc):not(:has(.imp,.fx)){opacity:.2}
+body.imp-only section.q>:is(.mb,h2,h3,h4){opacity:1}
+body.imp-only section.q :is(li,p,figure,div,details){transition:opacity .2s}
+.imph{display:none;margin:0 0 14px;padding:10px 14px;border:1px dashed #d29922;border-radius:10px;color:var(--mu);font-size:14.5px}
+body.imp-only section.q.noimp .imph{display:block}
+@media print{.hst{display:none!important}li.imp{background:none;box-shadow:inset 3px 0 0 #d29922}body.imp-only section.q *{opacity:1!important}}
+</style>
+<script>(()=>{if(!window.BF)return;const $=i=>document.getElementById(i);
+const IMP=()=>{const D=BF.D;if(!Array.isArray(D.imp))D.imp=[];return D.imp};
+const key=li=>li.dataset.k||li.dataset.u||'';
+const qs=[...document.querySelectorAll('section.q')];
+qs.forEach(q=>{const h=document.createElement('p');h.className='imph';h.textContent='V této otázce zatím nemáte žádný bod označený jako důležitý. Označíte ho hvězdičkou ☆ u bodu (najetím myší, nebo v režimu Upravit výpisky).';const h2=q.querySelector('h2');if(h2)h2.after(h)});
+const apply=()=>{const set=new Set(IMP());document.querySelectorAll('section.q li').forEach(li=>{const k=key(li);const on=!!k&&set.has(k);li.classList.toggle('imp',on);const b=li.querySelector(':scope > .hst');if(b){b.textContent=on?'★':'☆';const l=on?'Zrušit označení důležitého':'Označit jako důležité';b.title=l;b.setAttribute('aria-label',l);b.setAttribute('aria-pressed',on)}});
+ qs.forEach(q=>q.classList.toggle('noimp',!q.querySelector('li.imp')))};
+const oe=window.edAll;window.edAll=()=>{oe&&oe();apply()};apply();
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.hst');if(!b)return;e.preventDefault();e.stopPropagation();const li=b.closest('li'),k=key(li);if(!k)return;const a=IMP(),i=a.indexOf(k);if(i<0)a.push(k);else a.splice(i,1);BF.save();apply()},true);
+/* režim jen důležité */
+const bar=$('ntbar');if(bar){const b=document.createElement('button');b.type='button';b.id='bimp';b.setAttribute('aria-pressed','false');
+ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>';
+ const lab=on=>{const t=on?'Zobrazit vše (vypnout „jen důležité“)':'Jen důležité: ztlumit vše kromě označených bodů a vzorců';b.dataset.lbl=t;b.setAttribute('aria-label',t)};
+ const set=on=>{document.body.classList.toggle('imp-only',on);b.setAttribute('aria-pressed',on);lab(on);try{localStorage.setItem('bf:imponly',on?'1':'')}catch(_){}};
+ b.onclick=()=>set(!document.body.classList.contains('imp-only'));
+ const tip=$('ntip');if(tip){b.addEventListener('mouseenter',()=>{tip.textContent=b.dataset.lbl;const r=b.getBoundingClientRect();tip.classList.add('on');const w=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';tip.style.top=(r.bottom+6)+'px'});b.addEventListener('mouseleave',()=>tip.classList.remove('on'))}
+ const pdf=$('bpdf');if(pdf&&pdf.parentNode===bar)pdf.before(b);else bar.append(b);
+ let st='';try{st=localStorage.getItem('bf:imponly')}catch(_){}set(st==='1')}
+})();</script>
+<div id="verze" title="Verze souboru">v80 · 23.12. 17:57</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
