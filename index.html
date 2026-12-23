@@ -6328,7 +6328,7 @@ nav.prepend(bar);
 const tip=document.createElement('div');tip.id='ntip';tip.setAttribute('aria-hidden','true');document.body.append(tip);let tt;
 const showTip=(b,keep)=>{tip.textContent=b.dataset.lbl||'';const r=b.getBoundingClientRect();tip.classList.add('on');const w=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';tip.style.top=(r.bottom+6)+'px';clearTimeout(tt);if(!keep)tt=setTimeout(()=>tip.classList.remove('on'),1400)};
 const hideTip=()=>{clearTimeout(tt);tip.classList.remove('on')};
-const label=(b,t)=>{b.dataset.lbl=t;b.setAttribute('aria-label',t);b.title=t};
+const label=(b,t)=>{b.dataset.lbl=t;b.setAttribute('aria-label',t);b.removeAttribute('title')};
 const hook=b=>{b.addEventListener('mouseenter',()=>showTip(b,true));b.addEventListener('mouseleave',hideTip);b.addEventListener('focus',()=>{if(b.matches(':focus-visible'))showTip(b,true)});b.addEventListener('blur',hideTip);
  b.addEventListener('click',()=>setTimeout(()=>{if(b.matches(':hover')||matchMedia('(hover:none)').matches)showTip(b,!matchMedia('(hover:none)').matches)},30))};
 ['bink','bcz','be','bpdf','bs','bt'].forEach(id=>{const b=$(id);if(!b)return;
@@ -6346,9 +6346,9 @@ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.th
 /* účet */
 const acct=$('acct');
 if(acct){const ab=document.createElement('button');ab.type='button';
- const paintA=()=>{const inn=!acct.classList.contains('out');const t=acct.textContent.trim();ab.innerHTML=svg('acct')+(inn?'<span class="tbo"></span>':'');label(ab,inn?'Účet: '+(t||'přihlášeno'):'Přihlásit se / registrace')};
+ const paintA=()=>{const inn=!acct.classList.contains('out');let em='';try{const j=JSON.parse(localStorage.getItem('bf:sb'));em=j&&j.user&&j.user.email||''}catch(e){}const l=acct.querySelector('.lbl'),st=l?l.textContent.trim():'';ab.innerHTML=svg('acct')+(inn?'<span class="tbo"></span>':'');label(ab,inn?'Účet'+(em?': '+em:'')+(st?' · '+st:''):'Přihlásit se / registrace')};
  ab.onclick=e=>{e.stopPropagation();acct.click()};
  bar.append(ab);hook(ab);paintA();new MutationObserver(paintA).observe(acct,{childList:true,subtree:true,attributes:true,attributeFilter:['class']})}
 })();</script>
 
-<div id="verze" title="Verze souboru">v53 · 23.12. 01:40</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v54 · 23.12. 01:48</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
