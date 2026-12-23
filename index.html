@@ -6490,6 +6490,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.clos
 })();</script>
 
 <style>
+#topr #verze{order:-1}
 .tnv{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:17px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);box-shadow:0 2px 10px rgba(0,0,0,.12);text-decoration:none;position:relative;flex:none}
 .tnv:hover{border-color:var(--ac);color:var(--ac)}
 .tnv[aria-current=page]{border-color:var(--ac);color:var(--ac);background:color-mix(in srgb,var(--ac) 14%,var(--bg))}
@@ -6506,4 +6507,4 @@ const pick=mk('#vypracky','Výběr otázek','<rect x="4" y="4" width="6.5" heigh
 if(a&&a.parentNode===t)t.insertBefore(home,a);else t.append(home);t.insertBefore(pick,home.nextSibling);
 const cur=()=>{const h=location.hash.replace('#','');home.toggleAttribute('aria-current',false);pick.toggleAttribute('aria-current',false);if(!h||h==='domu')home.setAttribute('aria-current','page');else if(h==='vypracky')pick.setAttribute('aria-current','page')};
 const vz=document.getElementById('verze');if(vz&&vz.parentNode===t)t.prepend(vz);cur();addEventListener('hashchange',cur)})();</script>
-<div id="verze" title="Verze souboru">v64 · 23.12. 02:20</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v65 · 23.12. 02:20</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
