@@ -5575,7 +5575,7 @@ $('hl').onkeydown=e=>{if(e.key==='Enter'){const m=document.querySelectorAll('mar
 
 loadP();renderAll();
 /* ---- home & routing ---- */
-const TOTAL=116;
+const TOTAL=115;
 const homeStats=()=>{const n=qs.length,cnt={x:0,m:0,v:0};qs.forEach(q=>{const r=D.rate[q.id];if(r)cnt[r]++});const nn=Object.keys(D.notes).length;$('hs1').textContent=n+' / '+TOTAL;$('hs3').textContent=nn;
  ['v','m','x'].forEach(k=>{$('hc'+k).textContent=cnt[k];$('hb'+k).style.width=(n?cnt[k]/n*100:0)+'%'});$('hc0').textContent=n-cnt.x-cnt.m-cnt.v;
  $('hgrid').innerHTML='';curOrder().forEach(q=>{const a=document.createElement('a');a.href='#'+q.id;a.className='hq';a.dataset.v=D.rate[q.id]||'';a.textContent=q.id.slice(1);a.title=q.id.slice(1)+'. '+q.dataset.t+' · '+(RT[D.rate[q.id]]||'nehodnoceno');$('hgrid').append(a)});
@@ -6342,7 +6342,7 @@ const curTh=()=>{const p=tg&&tg.querySelector('button[aria-pressed=true]');if(p)
 const tb=document.createElement('button');tb.type='button';
 const paintTh=()=>{const c=curTh();tb.innerHTML=svg('th_'+c);label(tb,thn[c]+' (klepnutím změníte)')};
 tb.onclick=()=>{const n=ths[(ths.indexOf(curTh())+1)%3],t=tg&&tg.querySelector('[data-th="'+n+'"]');if(t)t.click();else{document.documentElement.dataset.theme=n==='auto'?'':n}setTimeout(paintTh,20)};
-bar.append(tb);hook(tb);paintTh();
+paintTh();
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.thm button'))setTimeout(paintTh,20)});
 /* účet */
 const acct=$('acct');
@@ -6498,6 +6498,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.clos
 .tnv::after{content:attr(data-tip);position:absolute;top:calc(100% + 6px);right:0;white-space:nowrap;background:var(--ink);color:var(--bg);font:500 12.5px/1.3 system-ui,sans-serif;padding:5px 9px;border-radius:7px;opacity:0;pointer-events:none;transform:translateY(-3px);transition:opacity .12s,transform .12s}
 .tnv:hover::after,.tnv:focus-visible::after{opacity:1;transform:none}
 @media print{.tnv{display:none!important}}
+#home .thm{display:none!important}
 </style>
 <script>(()=>{const t=document.getElementById('topr'),a=document.getElementById('acct');if(!t)return;
 const sv=p=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+p+'</svg>';
@@ -6506,5 +6507,12 @@ const home=mk('#domu','Domů','<path d="M4 11.5L12 5l8 6.5"/><path d="M6.5 10v9h
 const pick=mk('#vypracky','Výběr otázek','<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>');
 if(a&&a.parentNode===t)t.insertBefore(home,a);else t.append(home);t.insertBefore(pick,home.nextSibling);
 const cur=()=>{const h=location.hash.replace('#','');home.toggleAttribute('aria-current',false);pick.toggleAttribute('aria-current',false);if(!h||h==='domu')home.setAttribute('aria-current','page');else if(h==='vypracky')pick.setAttribute('aria-current','page')};
+const TI={auto:'<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" stroke="none"/>',light:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>',dark:'<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/>'},TN={auto:'Vzhled: podle zařízení',light:'Vzhled: světlý',dark:'Vzhled: tmavý'},TO=['auto','light','dark'];
+const thb=document.createElement('button');thb.type='button';thb.className='tnv';t.insertBefore(thb,home);
+const thg=()=>document.querySelector('.thm');
+const thc=()=>{const p=document.querySelector('.thm button[aria-pressed=true]');if(p)return p.dataset.th;const d=document.documentElement.dataset.theme;return d==='light'||d==='dark'?d:'auto'};
+const thp=()=>{const c=thc();thb.innerHTML=sv(TI[c]);thb.dataset.tip=TN[c]+' – klepnutím změníte';thb.setAttribute('aria-label',thb.dataset.tip)};
+thb.onclick=()=>{const n=TO[(TO.indexOf(thc())+1)%3],b=document.querySelector('.thm [data-th="'+n+'"]');if(b)b.click();setTimeout(()=>{thp();document.querySelectorAll('#ntbar button').forEach(x=>x.dispatchEvent(new Event('bf-th')))},20)};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.thm button,#ntbar button'))setTimeout(thp,30)});thp();
 const vz=document.getElementById('verze');if(vz&&vz.parentNode===t)t.prepend(vz);cur();addEventListener('hashchange',cur)})();</script>
-<div id="verze" title="Verze souboru">v65 · 23.12. 02:20</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v67 · 23.12. 02:24</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
