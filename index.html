@@ -136,7 +136,7 @@ dialog#fgd{border:0;border-radius:16px;padding:0;max-width:min(860px,96vw);width
 #fgl th,#fga th{font-family:inherit;font-size:15px;font-weight:600;color:var(--ink)}</style></head><body>
 <div id="home" hidden><div class="hw"><div class="thm" role="group" aria-label="Vzhled stránky"><span>Vzhled</span><button type="button" data-th="auto">Podle zařízení</button><button type="button" data-th="light">☀ Světlý</button><button type="button" data-th="dark">☾ Tmavý</button></div><p class="kick">Lékařská fyzika a biofyzika · VL a ZL</p><h1>Biofyzika</h1><p class="lead">Studijní rozcestník: výpracky k ústní zkoušce a procvičování otázek.</p>
 <div class="tiles"><a class="tile" href="#vypracky"><span class="tk">Výpracky</span><span class="tt">Otázky ke zkoušce</span><span class="td">Zpracované otázky ze seznamu 2026 se zdroji, rozpory mezi soubory, testovými otázkami a vlastními poznámkami.</span>
-<span class="stats"><span><b id="hs1"></b> zpracováno</span><span><b id="hs3"></b> s poznámkami</span></span><span class="rbar" aria-hidden="true"><i class="v" id="hbv"></i><i class="m" id="hbm"></i><i class="x" id="hbx"></i></span><span class="rleg"><span class="v"><b id="hcv"></b> umím</span><span class="m"><b id="hcm"></b> napůl</span><span class="x"><b id="hcx"></b> neumím</span><span class="n"><b id="hc0"></b> nehodnoceno</span></span><span class="go">Otevřít výpracky →</span></a><a class="tile" href="#otazky"><span class="tk">Otázky</span><span class="tt">Drill a test</span><span class="td">Procházení všech otázek s okamžitou kontrolou, nebo test z několika náhodných otázek na čas s bodováním.</span><span class="stats"><span id="hqs">Zatím ukázka rozhraní</span></span><span class="go">Otevřít otázky →</span></a></div>
+<span class="stats"><span><b id="hs1"></b> zpracováno</span><span><b id="hs3"></b> s poznámkami</span></span><span class="rbar" aria-hidden="true"><i class="v" id="hbv"></i><i class="m" id="hbm"></i><i class="x" id="hbx"></i></span><span class="rleg"><span class="v"><b id="hcv"></b> umím</span><span class="m"><b id="hcm"></b> napůl</span><span class="x"><b id="hcx"></b> neumím</span><span class="n"><b id="hc0"></b> nehodnoceno</span></span><span class="go">Otevřít výpracky →</span></a><a class="tile" href="#otazky"><span class="tk">Otázky</span><span class="tt">Drill a test</span><span class="td">Procházení všech otázek s okamžitou kontrolou, nebo test z několika náhodných otázek na čas s bodováním.</span><span class="stats"><span id="hqs">Zatím ukázka rozhraní</span></span><span class="go">Otevřít otázky →</span></a><a class="tile" href="#tahaky"><span class="tk">Taháky</span><span class="tt">Rychlý souhrn a vzorečky</span><span class="td">Krátký souhrn každé otázky a všechny její vzorce na jednom místě, seřazené podle témat. Dá se hledat a vytisknout.</span><span class="stats"><span><b id="hch"></b> otázek · <b id="hcf"></b> vzorců</span></span><span class="go">Otevřít taháky →</span></a></div>
 <details class="tut" id="tut"><summary><span class="tui" aria-hidden="true">?</span><span><b>Jak se ukládají vaše poznámky</b><span class="tus" id="tusum">Přečtěte si před prvním použitím, zabere to minutu.</span></span></summary>
 <div class="tub">
 <p class="tul">Stránka si pamatuje vaše <b>poznámky</b>, <b>hodnocení otázek</b> (✕ – ✓) a <b>skryté body</b>. Nemusíte nic ukládat, děje se to samo. Je ale dobré vědět, <b>kde</b> se to ukládá.</p>
@@ -157,6 +157,7 @@ dialog#fgd{border:0;border-radius:16px;padding:0;max-width:min(860px,96vw);width
 </div></details>
 <div class="hgw"><h2>Hodnocení otázek</h2><div id="hgrid" class="hgrid"></div></div><p id="hcont"></p><p class="sm" id="hprof"></p></div></div>
 <div id="quiz" hidden><div class="hw" id="quizb"></div></div>
+<div id="cheat" hidden><div class="hw" id="cheatb"></div></div>
 <div id="pick" hidden><div class="hw"><a class="back" href="#domu">← Domů</a><h1>Výpracky</h1><p class="lead">Vyberte otázku, kterou chcete zobrazit.</p>
 <div class="pbar"><div class="seg" role="group" aria-label="Seskupení"><button id="pg1" aria-pressed="true">Podle témat</button><button id="pg2" aria-pressed="false">Podle mapy učení</button></div><a class="allq" href="#vse">Zobrazit všechny otázky najednou</a></div>
 <div id="plist"></div></div></div>
@@ -5594,7 +5595,7 @@ $('pg1').onclick=()=>{grp='n';sv(P+'grp',grp);renderPick()};$('pg2').onclick=()=
 const qnav=q=>{document.querySelectorAll('.qnav').forEach(x=>x.remove());const l=ordered(),i=l.indexOf(q),d=document.createElement('div');d.className='qnav';
  const mk=(t,x,lab)=>{if(!t){d.append(document.createElement('span'));return}const a=document.createElement('a');a.href='#'+t.id;a.textContent=lab+t.id.slice(1)+'. '+t.dataset.t;if(x)a.textContent=t.id.slice(1)+'. '+t.dataset.t+' →';d.append(a)};
  mk(l[i-1],0,'← ');mk(l[i+1],1,'');q.after(d)};
-const route=()=>{const h=location.hash.slice(1);if(/^(otazky|drill|test)$/.test(h)){$('home').hidden=$('pick').hidden=$('study').hidden=true;$('quiz').hidden=false;window.quizRoute&&quizRoute(h);return}$('quiz').hidden=true;const v=!h||h==='domu'?'home':h==='vypracky'?'pick':'study';$('home').hidden=v!=='home';$('pick').hidden=v!=='pick';$('study').hidden=v!=='study';
+const route=()=>{const h=location.hash.slice(1);{const ch=$('cheat');if(ch){ch.hidden=h!=='tahaky';if(h==='tahaky'){$('home').hidden=$('pick').hidden=$('study').hidden=$('quiz').hidden=true;window.cheatRender&&cheatRender();scrollTo(0,0);return}}}if(/^(otazky|drill|test)$/.test(h)){$('home').hidden=$('pick').hidden=$('study').hidden=true;$('quiz').hidden=false;window.quizRoute&&quizRoute(h);return}$('quiz').hidden=true;const v=!h||h==='domu'?'home':h==='vypracky'?'pick':'study';$('home').hidden=v!=='home';$('pick').hidden=v!=='pick';$('study').hidden=v!=='study';
  if(v==='home'){homeStats();scrollTo(0,0);return}if(v==='pick'){renderPick();scrollTo(0,0);return}
  const set=/^o\d+(-o\d+)*$/.test(h)?[...new Set(h.split('-'))].map(i=>document.getElementById(i)).filter(Boolean):[];OPEN=set.map(q=>q.id);document.body.classList.toggle('one',set.length>0);qs.forEach(x=>x.classList.toggle('cur',set.includes(x)));document.querySelectorAll('.qnav').forEach(x=>x.remove());
  if(set.length){set.forEach(q=>main.insertBefore(q,foot))}else curOrder().forEach(q=>main.insertBefore(q,foot));
@@ -6515,4 +6516,59 @@ const thp=()=>{const c=thc();thb.innerHTML=sv(TI[c]);thb.dataset.tip=TN[c]+' –
 thb.onclick=()=>{const n=TO[(TO.indexOf(thc())+1)%3],b=document.querySelector('.thm [data-th="'+n+'"]');if(b)b.click();setTimeout(()=>{thp();document.querySelectorAll('#ntbar button').forEach(x=>x.dispatchEvent(new Event('bf-th')))},20)};
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('.thm button,#ntbar button'))setTimeout(thp,30)});thp();
 const vz=document.getElementById('verze');if(vz&&vz.parentNode===t)t.prepend(vz);cur();addEventListener('hashchange',cur)})();</script>
-<div id="verze" title="Verze souboru">v67 · 23.12. 02:24</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<style>
+#cheat .ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:18px 0 22px}
+#cheat .ctl input[type=search]{flex:1 1 240px;font:inherit;font-size:16px;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;background:var(--bg);color:var(--ink)}
+#cheat .ctl input[type=search]:focus{outline:2px solid var(--ac);outline-offset:1px}
+#cheat .ctl .seg button{white-space:nowrap}
+#cheat .ctl .pr{font:inherit;font-size:14px;padding:9px 14px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+#cheat .ctl .pr:hover{border-color:var(--ac);color:var(--ac)}
+#cheat .cg{margin:30px 0 8px;display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--ln);padding-bottom:8px}
+#cheat .cg b{font-size:20px}#cheat .cg span{color:var(--mu);font-size:15px}
+#cheat .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:18px;align-items:start;margin-bottom:6px}
+#cheat .ctl .seg{display:inline-flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden}#cheat .ctl .seg button{font:inherit;font-size:14px;padding:9px 13px;border:0;border-right:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;margin:0;border-radius:0}#cheat .ctl .seg button:last-child{border-right:0}#cheat .ctl .seg button[aria-pressed=true]{background:var(--ac);color:var(--bg);font-weight:600}
+#cheat .cc{break-inside:avoid;display:block;margin:0;padding:16px 18px;border:1px solid var(--ln);border-radius:12px;background:var(--bg)}
+#cheat .cc h3{margin:0 0 8px;font-size:16.5px;line-height:1.35;display:flex;gap:10px;align-items:baseline}
+#cheat .cc h3 a{color:var(--ink);text-decoration:none}#cheat .cc h3 a:hover{color:var(--ac)}
+#cheat .cc .cn{color:var(--ac);font-variant-numeric:tabular-nums;flex:none;min-width:2.2ch;text-align:right}
+#cheat .cc .rd{flex:none;width:9px;height:9px;border-radius:50%;align-self:center;margin-left:auto;background:var(--ln)}
+#cheat .cc .rd.v{background:#3fb950}#cheat .cc .rd.m{background:#d29922}#cheat .cc .rd.x{background:#f85149}
+#cheat .cc .cs{margin:0;font-size:15px;line-height:1.55;color:var(--ink)}
+#cheat .cc .cf{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#cheat .cc .cf .fx:not(.inl){font-size:1.05em;padding:8px 12px}
+#cheat .cc .cf .fxh{display:none}
+#cheat .only-f .cs{display:none}#cheat .only-f .cc .cf{margin-top:4px}#cheat .only-f .cc.nf{display:none}
+#cheat .only-s .cf{display:none}
+#cheat .cnone{color:var(--mu);padding:30px 0}
+#cheat mark{background:rgba(255,200,0,.45);color:inherit;border-radius:3px}
+#hch:empty,#hcf:empty{display:none}
+@media print{body.pcheat>*:not(#cheat){display:none!important}body.pcheat #cheat{display:block!important}body.pcheat #cheat .ctl,body.pcheat #cheat .back{display:none!important}
+ body.pcheat #cheat .cgrid{display:block;columns:2;column-gap:12pt}body.pcheat #cheat .cc{padding:6pt 8pt;margin:0 0 8pt;border:1px solid #bbb;font-size:10pt}body.pcheat #cheat .cc .cs{font-size:9.5pt;line-height:1.35}body.pcheat #cheat .cc h3{font-size:10.5pt}body.pcheat #cheat .cg{margin:10pt 0 4pt;break-after:avoid}body.pcheat #cheat .rd{display:none}body.pcheat #cheat h1{font-size:18pt}body.pcheat #cheat .lead{display:none}}
+</style>
+<script>(()=>{const $=i=>document.getElementById(i),box=$('cheatb');if(!box)return;
+const qs=[...document.querySelectorAll('section.q')];
+const tg=n=>window.tgOf?tgOf(n):null;
+const strip=el=>{el.querySelectorAll('.hb,.he,.ha,.ubg,.s,.uadd').forEach(x=>x.remove());el.querySelectorAll('.cz').forEach(c=>c.replaceWith(...c.childNodes));el.querySelectorAll('mark').forEach(c=>c.replaceWith(...c.childNodes));el.querySelectorAll('[id]').forEach(x=>x.removeAttribute('id'));return el};
+const data=()=>qs.map(q=>{const n=+q.id.slice(1),tl=q.querySelector('details.tl');let sum='';if(tl){const c=strip(tl.cloneNode(true));c.querySelector('summary')&&c.querySelector('summary').remove();sum=[...c.children].map(x=>x.innerHTML).join(' ')}
+ const seen=new Set(),fx=[];q.querySelectorAll('.fxw > .fx').forEach(b=>{if(b.closest('.t,.ex')||seen.has(b.dataset.fx))return;seen.add(b.dataset.fx);fx.push(b.outerHTML)});
+ return{n,id:q.id,t:q.dataset.t||'',sum,fx}}).sort((a,b)=>a.n-b.n);
+let D0=null,mode='a',qv='';
+const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const hl=(html,w)=>{if(!w)return html;const t=document.createElement('template');t.innerHTML=html;const re=new RegExp(w.split('').map(c=>c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join(''),'gi');
+ const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const s=c.data,ns=norm(s);let i=ns.indexOf(w);if(i<0)return;const f=document.createDocumentFragment();let p=0;while(i>=0){f.append(s.slice(p,i));const m=document.createElement('mark');m.textContent=s.slice(i,i+w.length);f.append(m);p=i+w.length;i=ns.indexOf(w,p)}f.append(s.slice(p));c.replaceWith(f)}else if(c.nodeType===1&&!c.matches('button.fx'))walk(c)})};walk(t.content);return t.innerHTML};
+const list=()=>{const L=$('chl');const w=norm(qv.trim());const rate=(window.BF&&BF.D.rate)||{};let out='',g0=null,cnt=0;
+ for(const d of D0){if(mode==='f'&&!d.fx.length)continue;const hay=norm(d.n+' '+d.t+' '+d.sum.replace(/<[^>]+>/g,' '));if(w&&!hay.includes(w))continue;
+  const g=tg(d.n);const gk=g?g[0]:0;if(gk!==g0){if(g0!==null)out+='</div>';out+='<div class="cg"><b>'+(g?g[0]+'–'+g[1]:'')+'</b><span>'+(g?g[2]:'')+'</span></div><div class="cgrid">';g0=gk}
+  cnt++;out+='<div class="cc'+(d.fx.length?'':' nf')+'"><h3><span class="cn">'+d.n+'</span><a href="#'+d.id+'">'+hl(d.t.replace(/^\*+/,''),w)+'</a><span class="rd '+(rate[d.id]||'')+'" aria-hidden="true"></span></h3>'+(d.sum?'<p class="cs">'+hl(d.sum,w)+'</p>':'')+(d.fx.length?'<div class="cf">'+d.fx.join('')+'</div>':'')+'</div>'}
+ if(g0!==null)out+='</div>';L.innerHTML=out||'<p class="cnone">Nic nenalezeno.</p>';$('chn').textContent=cnt?cnt+' otázek':''};
+const build=()=>{D0=data();box.innerHTML='<a class="back" href="#domu">← Domů</a><h1>Taháky</h1><p class="lead">Rychlý souhrn každé otázky a její vzorce. Klepnutím na vzorec zobrazíte vysvětlení symbolů, na název otázky celé výpracky.</p>'+
+ '<div class="ctl"><input type="search" id="chq" placeholder="Hledat v tahácích…" aria-label="Hledat v tahácích"><div class="seg" role="group" aria-label="Co zobrazit"><button type="button" data-m="a" aria-pressed="true">Souhrn + vzorce</button><button type="button" data-m="s" aria-pressed="false">Jen souhrn</button><button type="button" data-m="f" aria-pressed="false">Jen vzorce</button></div><button type="button" class="pr" id="chp">Vytisknout / PDF</button><span id="chn" style="color:var(--mu);font-size:14px"></span></div><div id="chl"></div>';
+ $('chq').addEventListener('input',e=>{qv=e.target.value;list()});
+ box.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mode=b.dataset.m;box.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('chl').className=mode==='f'?'only-f':mode==='s'?'only-s':'';list()});
+ $('chp').onclick=()=>{document.body.classList.add('pcheat');const off=()=>{document.body.classList.remove('pcheat');removeEventListener('afterprint',off)};addEventListener('afterprint',off);print();setTimeout(off,1500)};
+ list()};
+window.cheatRender=()=>{if(!D0)build();else list()};
+const hs=()=>{if(!$('hch'))return;const d=D0||data();$('hch').textContent=d.length;$('hcf').textContent=d.reduce((a,x)=>a+x.fx.length,0)};hs();
+if(location.hash==='#tahaky'){$('home').hidden=$('pick').hidden=$('study').hidden=$('quiz').hidden=true;$('cheat').hidden=false;cheatRender()}
+})();</script>
+<div id="verze" title="Verze souboru">v69 · 23.12. 15:54</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
