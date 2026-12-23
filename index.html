@@ -5431,7 +5431,7 @@ const main=document.querySelector('main'),foot=$('zdroje');
 let ORD='n',ROUTE=null;const cmpBy=k=>{if(k==='c'){const c=ld(P+'cust')||[],ix=id=>{const i=c.indexOf(id);return i<0?1e3+ +id.slice(1):i};return(a,b)=>ix(a.id)-ix(b.id)}return k==='o'?(a,b)=>a.dataset.o-b.dataset.o:(a,b)=>a.id.slice(1)-b.id.slice(1)};
 const curOrder=()=>[...qs].sort(cmpBy(ORD));
 const sortBy=k=>{ORD=k;const l=[...qs].sort(cmpBy(k));l.forEach(q=>main.insertBefore(q,foot));$('toc').replaceChildren(...l.map(q=>$('toc').querySelector('a[href="#'+q.id+'"]').parentNode));$('ob1').setAttribute('aria-pressed',k==='n');$('ob2').setAttribute('aria-pressed',k==='o');$('ob3').setAttribute('aria-pressed',k==='c');sv(P+'ord',k);window.tgDecor&&tgDecor(k);if(ROUTE&&!$('study').hidden)ROUTE()};
-$('ob1').onclick=()=>sortBy('n');$('ob2').onclick=()=>sortBy('o');$('ob3').onclick=()=>{if(!ld(P+'cust'))sv(P+'cust',curOrder().map(q=>q.id));sortBy('c')};{const o=ld(P+'ord');if(o==='o'||o==='c'||ld(OLD+'-ord')==='o')sortBy(o==='c'?'c':'o')}
+$('ob1').onclick=()=>sortBy('n');$('ob2').onclick=()=>sortBy('o');$('ob3').onclick=()=>{if(!ld(P+'cust'))sv(P+'cust',curOrder().map(q=>q.id));sortBy('c')};if(ld(P+'ord')&&ld(P+'ord')!=='n')sortBy('n');
 /* drag reorder */
 const saveCust=()=>{const ids=[...$('toc').children].filter(li=>li.querySelector('a')).map(li=>li.querySelector('a').getAttribute('href').slice(1));sv(P+'cust',ids);sortBy('c');if(OPEN.length>1){const no=ids.filter(i=>OPEN.includes(i)).join('-');if(no!==OPEN.join('-'))location.hash=no}};
 let drag=null;const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -6364,4 +6364,5 @@ details.zdr2>summary h3{margin:0}
 details.zdr>ul,details.zdr>p,details.zdr2>ul{margin-top:4px}details.zdr>p:last-child{padding-bottom:12px}
 </style>
 <script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#zdroje"]');if(a){const d=document.getElementById('zdrd');if(d)d.open=true}},true);</script>
-<div id="verze" title="Verze souboru">v56 · 23.12. 01:52</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<style>#snav .seg,#toc .dh{display:none!important}#snav #cnt:empty{min-height:0;margin:0}</style>
+<div id="verze" title="Verze souboru">v58 · 23.12. 01:55</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
