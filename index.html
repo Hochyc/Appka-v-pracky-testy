@@ -177,7 +177,7 @@ dialog#fgd{border:0;border-radius:16px;padding:0;max-width:min(860px,96vw);width
 <div><span class="lgs"><b>Upravit výpisky</b></span><p>Režim v panelu, ve kterém křížkem skryjete body, které nepotřebujete, a šipkou je vrátíte.</p></div>
 </div></details>
 </header>
-<button id="ntog" type="button" aria-controls="snav" aria-expanded="true" title="Skrýt panel">‹</button><div id="nbd" hidden></div><div class="wrap"><nav id="snav" aria-label="Obsah"><div class="ntop"><input type="search" id="hl" placeholder="Hledat ve výpiscích" aria-label="Hledat ve výpiscích"><div id="cnt" aria-live="polite"></div><div class="seg" role="group" aria-label="Pořadí otázek"><button id="ob1" aria-pressed="true">Podle témat</button><button id="ob2" aria-pressed="false">Podle mapy</button><button id="ob3" aria-pressed="false">Vlastní</button></div></div><ol id="toc"></ol><div id="ntools"><button type="button" id="ntt" class="ntt" aria-expanded="true" aria-controls="ntb">Funkce</button><div id="ntb"><div class="ntg"><button id="bink" aria-pressed="false">Kreslit do výpisků</button><button id="bcz" aria-pressed="false">Režim opakování (zakrýt pojmy)</button><button id="be" aria-pressed="false">Upravit výpisky (skrýt body)</button><button id="bpdf" type="button">Stáhnout jako PDF</button><button id="bs" aria-pressed="false">Rozbalit všechny zdroje</button><button id="bt">Rozbalit odpovědi testů</button></div><div class="thm" role="group" aria-label="Vzhled stránky"><span>Vzhled</span><button type="button" data-th="auto">Podle zařízení</button><button type="button" data-th="light">☀ Světlý</button><button type="button" data-th="dark">☾ Tmavý</button></div>
+<button id="ntog" type="button" aria-controls="snav" aria-expanded="true" title="Skrýt panel">‹</button><div id="nbd" hidden></div><div class="wrap"><nav id="snav" aria-label="Obsah"><div class="ntop"><input type="search" id="hl" placeholder="Hledat ve výpiscích" aria-label="Hledat ve výpiscích"><div id="cnt" aria-live="polite"></div><div class="seg" role="group" aria-label="Pořadí otázek"><button id="ob1" aria-pressed="true">Podle témat</button><button id="ob2" aria-pressed="false">Podle mapy</button><button id="ob3" aria-pressed="false">Vlastní</button></div></div><ol id="toc"></ol><div id="ntools"><button type="button" id="ntt" class="ntt" aria-expanded="true" aria-controls="ntb">Funkce</button><div id="ntb"><div class="ntg"><button id="bink" aria-pressed="false">Kreslit do výpisků</button><button id="bcz" aria-pressed="false">Režim opakování (zakrýt pojmy)</button><button id="be" aria-pressed="false">Upravit výpisky (přepsat, přidat, skrýt body)</button><button id="bpdf" type="button">Stáhnout jako PDF</button><button id="bs" aria-pressed="false">Rozbalit všechny zdroje</button><button id="bt">Rozbalit odpovědi testů</button></div><div class="thm" role="group" aria-label="Vzhled stránky"><span>Vzhled</span><button type="button" data-th="auto">Podle zařízení</button><button type="button" data-th="light">☀ Světlý</button><button type="button" data-th="dark">☾ Tmavý</button></div>
 <details class="pf"><summary>Profil: <b id="pfname"></b></summary>
 <p id="pfw" class="warn" hidden>V tomto zobrazení prohlížeč nedovoluje ukládat. Stáhněte soubor a otevřete ho v prohlížeči.</p>
 <label for="pfs">Přepnout profil</label><select id="pfs"></select>
@@ -5460,7 +5460,7 @@ qs.forEach(q=>{const seen={};q.querySelectorAll('li,tbody tr,.t details').forEac
 document.addEventListener('click',e=>{const b=e.target.closest('.hb');if(!b)return;e.preventDefault();e.stopPropagation();const el=b.closest('[data-k]'),k=el.dataset.k,i=D.hid.indexOf(k);if(i<0)D.hid.push(k);else D.hid.splice(i,1);saveP();applyHidden()},true);
 const applyHidden=()=>{const h=new Set(D.hid);items.forEach(el=>{const on=h.has(el.dataset.k);el.classList.toggle('hid',on);const b=el.querySelector('.hb');b.textContent=on?'↺':'×';b.title=on?'Vrátit bod do výpisků':'Skrýt tento bod';b.setAttribute('aria-label',b.title)});
  qs.forEach(q=>{const n=q.querySelectorAll('.hid').length,hc=q.querySelector('.hc');hc.hidden=!n;hc.querySelector('span').textContent='Skryté body v této otázce: '+n+'.';hc.querySelector('button').hidden=document.body.classList.contains('edit')})};
-const setEdit=on=>{document.body.classList.toggle('edit',on);$('be').setAttribute('aria-pressed',on);$('be').textContent=on?'Hotovo s úpravami':'Upravit výpisky (skrýt body)';applyHidden()};
+const setEdit=on=>{document.body.classList.toggle('edit',on);$('be').setAttribute('aria-pressed',on);$('be').textContent=on?'Hotovo s úpravami':'Upravit výpisky (přepsat, přidat, skrýt body)';applyHidden()};
 $('be').onclick=()=>setEdit(!document.body.classList.contains('edit'));
 
 /* ---- notes editor ---- */
@@ -5510,7 +5510,7 @@ document.addEventListener('selectionchange',()=>{const a=document.activeElement;
 const renderNotes=()=>qs.forEach(q=>{const ed=q.querySelector('.ed');ed.innerHTML=D.notes[q.id]?clean(D.notes[q.id]):'';q.querySelector('.nst').textContent=''});
 
 /* ---- profiles ---- */
-const renderAll=()=>{window.cloudResnap&&!window.__cloudQuiet&&cloudResnap();renderToc();renderNotes();applyHidden();window.inkAll&&setTimeout(()=>inkAll(true),0);window.tgCounts&&setTimeout(tgCounts,0);$('pfname').textContent=profs.find(p=>p.id===cur).name;$('pfs').innerHTML=profs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===cur?' selected':'')+'>'+esc(p.name)+'</option>').join('');$('pdel').disabled=profs.length<2};
+const renderAll=()=>{window.cloudResnap&&!window.__cloudQuiet&&cloudResnap();renderToc();renderNotes();window.edAll&&edAll();applyHidden();window.inkAll&&setTimeout(()=>inkAll(true),0);window.tgCounts&&setTimeout(tgCounts,0);$('pfname').textContent=profs.find(p=>p.id===cur).name;$('pfs').innerHTML=profs.map(p=>'<option value="'+esc(p.id)+'"'+(p.id===cur?' selected':'')+'>'+esc(p.name)+'</option>').join('');$('pdel').disabled=profs.length<2};
 const switchP=id=>{cur=id;sv(P+'cur',cur);loadP();renderAll()};
 $('pfs').onchange=()=>switchP($('pfs').value);
 const msg=t=>{$('pmsg').textContent=t};const markBk=()=>{sv(P+'bk:'+cur,Date.now())};
@@ -5528,7 +5528,7 @@ const imp=s=>{let o;try{o=JSON.parse(s)}catch(e){msg('Soubor není platná zálo
  if(Array.isArray(d.hid))d.hid.forEach(k=>{if(typeof k==='string'&&!D.hid.includes(k))D.hid.push(k)});
  if(d.done&&typeof d.done==='object')for(const k in d.done)if(/^o\d+$/.test(k)&&d.done[k]&&!D.rate[k])D.rate[k]='v';if(d.rate&&typeof d.rate==='object')for(const k in d.rate)if(/^o\d+$/.test(k)&&['x','m','v'].includes(d.rate[k]))D.rate[k]=d.rate[k];
  let ni=0;if(d.ink&&typeof d.ink==='object'&&window.inkClean){D.ink=D.ink||{};for(const k in d.ink){const v=/^o\d+$/.test(k)&&inkClean(d.ink[k]);if(v){D.ink[k]=v;ni++}}}
- if(d.quiz&&window.quizClean){const qz=quizClean(d.quiz);if(qz)D.quiz=qz}
+ if(d.quiz&&window.quizClean){const qz=quizClean(d.quiz);if(qz)D.quiz=qz}if(d.ed&&typeof d.ed==='object'&&window.edClean){D.ed=D.ed||{};for(const k in d.ed){if(!/^o\d{1,3}$/.test(k))continue;const c=edClean(d.ed[k]);if(c)D.ed[k]=c}}
  saveP();renderAll();msg('Načteno: poznámky u '+n+' otázek'+(ni?', kresby u '+ni+' otázek':'')+', skryté body a naučené otázky.')};
 $('pimp').onclick=()=>$('pfile').click();$('pfile').onchange=()=>{const f=$('pfile').files[0];if(!f)return;f.text().then(imp);$('pfile').value=''};
 $('pload').onclick=()=>{if($('pta').value.trim())imp($('pta').value);else msg('Vložte do pole text zálohy.')};
@@ -6236,11 +6236,12 @@ const logout=async()=>{try{if(S)await fetch(SB+'/auth/v1/logout',{method:'POST',
 /* ---------- data mapping ---------- */
 const bound=()=>S?ls.g('bf:cloudprof:'+S.user.id):null;
 const D=()=>{const d=BF.D;if(!d._ts||typeof d._ts!=='object')d._ts={};if(!d._rs||typeof d._rs!=='object')d._rs={};return d};
-const entries=()=>{const d=BF.D,o={};for(const k in d.notes||{})if(d.notes[k])o['n:'+k]=d.notes[k];for(const k in d.ink||{})o['i:'+k]=d.ink[k];for(const k in d.rate||{})if(d.rate[k])o['r:'+k]=d.rate[k];o.hid=d.hid||[];o.quiz=d.quiz||{st:{},hist:[]};return o};
+const entries=()=>{const d=BF.D,o={};for(const k in d.notes||{})if(d.notes[k])o['n:'+k]=d.notes[k];for(const k in d.ink||{})o['i:'+k]=d.ink[k];for(const k in d.rate||{})if(d.rate[k])o['r:'+k]=d.rate[k];for(const k in d.ed||{})if(d.ed[k])o['e:'+k]=d.ed[k];o.hid=d.hid||[];o.quiz=d.quiz||{st:{},hist:[]};return o};
 const isDel=v=>v==null||(typeof v==='object'&&!Array.isArray(v)&&v._del===1);
-const apply=(k,v)=>{const d=BF.D;if(isDel(v))v=null;const m=/^([nir]):(o\d{1,3})$/.exec(k);
+const apply=(k,v)=>{const d=BF.D;if(isDel(v))v=null;const m=/^([nire]):(o\d{1,3})$/.exec(k);
  if(m){const id=m[2];if(m[1]==='n'){d.notes=d.notes||{};if(typeof v==='string'&&v)d.notes[id]=BF.clean(v).slice(0,200000);else delete d.notes[id]}
   else if(m[1]==='i'){d.ink=d.ink||{};const c=v&&window.inkClean?inkClean(v):null;if(c)d.ink[id]=c;else delete d.ink[id]}
+  else if(m[1]==='e'){d.ed=d.ed||{};const c=v&&window.edClean?edClean(v):null;if(c)d.ed[id]=c;else delete d.ed[id]}
   else{d.rate=d.rate||{};if(['v','m','x'].includes(v))d.rate[id]=v;else delete d.rate[id]}return true}
  if(k==='hid'){d.hid=Array.isArray(v)?v.filter(x=>typeof x==='string').slice(0,5000):[];return true}
  if(k==='quiz'){const c=v&&window.quizClean?quizClean(v):null;d.quiz=c||{st:{},hist:[]};return true}return false};
@@ -6365,4 +6366,102 @@ details.zdr>ul,details.zdr>p,details.zdr2>ul{margin-top:4px}details.zdr>p:last-c
 </style>
 <script>document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href="#zdroje"]');if(a){const d=document.getElementById('zdrd');if(d)d.open=true}},true);</script>
 <style>#snav .seg,#toc .dh{display:none!important}#snav #cnt:empty{min-height:0;margin:0}</style>
-<div id="verze" title="Verze souboru">v58 · 23.12. 01:55</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<style>
+.he,.ha{display:none;width:26px;height:26px;margin-left:6px;border:1px solid var(--ac);border-radius:50%;background:var(--bg);color:var(--ac);font:600 14px/1 system-ui;cursor:pointer;vertical-align:middle;align-items:center;justify-content:center;padding:0}
+.edit .he,.edit .ha{display:inline-flex}.edit .hid .he,.edit .hid .ha{display:none}
+.he:hover,.ha:hover{background:var(--ac);color:var(--bg)}
+li.ub::marker,li.umod::marker{color:var(--ac)}
+.ubg{display:none;margin-left:8px;font-size:11px;font-weight:600;letter-spacing:.02em;text-transform:uppercase;color:var(--ac);border:1px solid var(--ac);border-radius:999px;padding:1px 7px;vertical-align:middle}
+.edit .ubg{display:inline-block}
+.uadd{display:none;margin:2px 0 10px;font:inherit;font-size:14px;color:var(--ac);background:none;border:1px dashed var(--ac);border-radius:8px;padding:5px 12px;cursor:pointer}
+.edit .uadd{display:inline-block}.uadd:hover{background:color-mix(in srgb,var(--ac) 12%,transparent)}
+li.uedit{list-style:none;margin-left:-1.1em}
+.uform{display:flex;flex-direction:column;gap:8px;margin:6px 0 10px;padding:10px;border:1px solid var(--ac);border-radius:10px;background:var(--bg)}
+.uform textarea{font:inherit;font-size:16px;line-height:1.45;width:100%;box-sizing:border-box;min-height:64px;resize:vertical;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink)}
+.uform textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+.uform .ur{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.uform button{font:inherit;font-size:14px;padding:6px 12px;border-radius:8px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+.uform button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
+.uform button.del{color:#d9534f;border-color:#d9534f}
+.uform .uh{font-size:12.5px;color:var(--mu);margin-left:auto}
+@media print{.he,.ha,.ubg,.uadd{display:none!important}}
+</style>
+<script>(()=>{
+if(!window.BF)return;
+const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+window.edClean=v=>{if(!v||typeof v!=='object')return null;const r={m:{},a:[]};
+ if(v.m&&typeof v.m==='object')for(const k of Object.keys(v.m).slice(0,2000)){const t=str(v.m[k],8000).trim();if(t&&/^o\d{1,3}:[\w-]{1,20}$/.test(k))r.m[k]=t}
+ if(Array.isArray(v.a))for(const a of v.a.slice(0,2000)){if(!a||typeof a!=='object')continue;const i=str(a.i,30),at=str(a.at,60),t=str(a.t,8000).trim();if(/^u[\w]{1,28}$/.test(i)&&at&&t)r.a.push({i,at,t})}
+ return Object.keys(r.m).length||r.a.length?r:null};
+const ED=()=>{const D=BF.D;if(!D.ed||typeof D.ed!=='object')D.ed={};return D.ed};
+const get=id=>{const e=ED();if(!e[id])e[id]={m:{},a:[]};e[id].m=e[id].m||{};e[id].a=e[id].a||[];return e[id]};
+const save=id=>{const e=ED();if(e[id]&&!Object.keys(e[id].m).length&&!e[id].a.length)delete e[id];BF.save()};
+const ORIG=new Map();
+const isTop=el=>!el.closest('.t,figure,.fxw,dialog,.uform');
+const btn=(c,t,lbl)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.setAttribute('aria-label',lbl);b.title=lbl;return b};
+const ctrls=li=>{if(li.querySelector(':scope > .he'))return;const hb=li.querySelector(':scope > .hb');const he=btn('he','✎','Přepsat bod'),ha=btn('ha','+','Přidat bod pod tento');if(hb)hb.after(he,ha);else li.append(he,ha)};
+const plain=li=>{const c=li.cloneNode(true);c.querySelectorAll('.s,.hb,.he,.ha,.ubg,ul,ol,.uform').forEach(x=>x.remove());c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim()};
+const lists=q=>[...q.querySelectorAll('ul,ol')].filter(l=>!l.classList.contains('ubw')&&isTop(l)&&!l.closest('li.ub'));
+const heads=q=>[...q.querySelectorAll(':scope > h3, :scope > h4')];
+const secEnd=h=>{let e=h,n=h.nextElementSibling;while(n&&!/^H[234]$/.test(n.tagName)&&!n.matches('.hc,.nb,.rb,.w,.t,details.w,footer')){e=n;n=n.nextElementSibling}return e};
+const userLi=(a)=>{const li=document.createElement('li');li.className='ub';li.dataset.u=a.i;li.innerHTML='<span class="ut">'+fmt(a.t)+'</span><span class="ubg">vlastní</span>';li.append(btn('he','✎','Upravit vlastní bod'),btn('ha','+','Přidat bod pod tento'));return li};
+const render=q=>{
+ q.querySelectorAll('.uform').forEach(f=>{const li=f.closest('li');if(li&&li.classList.contains('unew'))li.remove()});
+ q.querySelectorAll('li.ub,ul.ubw,.uadd').forEach(x=>x.remove());
+ q.querySelectorAll('li.umod,li.uedit').forEach(li=>{const o=ORIG.get(li);if(o){const kids=[...li.querySelectorAll(':scope > ul,:scope > ol')];li.innerHTML=o;const nl=li.querySelectorAll(':scope > ul,:scope > ol');nl.forEach((x,i)=>{if(kids[i])x.replaceWith(kids[i])})}li.classList.remove('umod','uedit')});
+ q.querySelectorAll('li[data-k]').forEach(li=>{if(isTop(li))ctrls(li)});
+ const e=(BF.D.ed||{})[q.id];
+ if(e){for(const k in e.m){const li=q.querySelector('li[data-k="'+CSS.escape(k)+'"]');if(!li)continue;if(!ORIG.has(li))ORIG.set(li,li.innerHTML);
+   const keep=[...li.querySelectorAll(':scope > .s,:scope > .hb,:scope > .he,:scope > .ha,:scope > ul,:scope > ol')];li.innerHTML='<span class="ut">'+fmt(e.m[k])+'</span> ';
+   const s=keep.filter(x=>x.classList.contains('s')),c=keep.filter(x=>/^(hb|he|ha)$/.test(x.className)),sub=keep.filter(x=>/^(UL|OL)$/.test(x.tagName));
+   li.append(...s);const g=document.createElement('span');g.className='ubg';g.textContent='upraveno';li.append(g,...c,...sub);li.classList.add('umod')}
+  const last={},LS=lists(q);let pend=e.a.slice(),prog=true;
+  while(pend.length&&prog){prog=false;const rest=[];
+  for(const a of pend){const li=userLi(a);let ref=last[a.at],ok=true;
+   if(ref){ref.after(li)}else if(a.at.startsWith('L:')){const l=LS[+a.at.slice(2)];if(l)l.append(li);else ok=false}
+   else if(a.at.startsWith('S:')){const h=heads(q).find(h=>hash(h.textContent.trim())===a.at.slice(2));if(h){let w=q.querySelector('ul.ubw[data-s="'+a.at+'"]');if(!w){w=document.createElement('ul');w.className='ubw';w.dataset.s=a.at;secEnd(h).after(w)}w.append(li)}else ok=false}
+   else{const an=q.querySelector('li[data-k="'+CSS.escape(a.at)+'"]')||q.querySelector('li.ub[data-u="'+CSS.escape(a.at)+'"]');if(an)an.after(li);else{ok=false;if(e.a.some(x=>x.i===a.at))rest.push(a)}}
+   if(ok){last[a.at]=li;prog=true}}
+  pend=rest}}
+ lists(q).forEach((l,i)=>{const b=btn('uadd','+ Přidat bod','Přidat bod na konec seznamu');b.dataset.at='L:'+i;l.after(b)});
+ heads(q).forEach(h=>{const end=secEnd(h);let n=h.nextElementSibling,has=false;while(n&&n!==end.nextElementSibling){if(n.matches('ul,ol'))has=true;n=n.nextElementSibling}if(has)return;const b=btn('uadd','+ Přidat bod k části „'+h.textContent.trim().slice(0,40)+'“','Přidat bod k této části');b.dataset.at='S:'+hash(h.textContent.trim());const w=q.querySelector('ul.ubw[data-s="'+b.dataset.at+'"]');(w||end).after(b)})};
+const qs=[...document.querySelectorAll('section.q')];
+window.edAll=()=>qs.forEach(render);
+edAll();
+/* editing form */
+let open=null;
+const close=()=>{if(!open)return;const {li,q}=open;open=null;render(q);window.BF.renderAllHid&&0;document.dispatchEvent(new Event('bf-ed'))};
+const form=(li,q,txt,opts)=>{if(open)close();li.classList.add('uedit');if(li.dataset.k&&!ORIG.has(li))ORIG.set(li,li.innerHTML);
+ const sub=[...li.querySelectorAll(':scope > ul,:scope > ol')];
+ const f=document.createElement('div');f.className='uform';const ta=document.createElement('textarea');ta.value=txt;ta.placeholder='Text bodu… (**tučně**, Enter = nový řádek)';ta.setAttribute('aria-label','Text bodu');
+ const r=document.createElement('div');r.className='ur';const ok=document.createElement('button');ok.type='button';ok.className='pri';ok.textContent='Uložit';const no=document.createElement('button');no.type='button';no.textContent='Zrušit';r.append(ok,no);
+ if(opts.restore){const b=document.createElement('button');b.type='button';b.textContent='Vrátit původní znění';b.onclick=()=>{opts.restore();open=null;render(q)};r.append(b)}
+ if(opts.del){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='Smazat bod';b.onclick=()=>{opts.del();open=null;render(q)};r.append(b)}
+ const h=document.createElement('span');h.className='uh';h.textContent='Ctrl+Enter uloží, Esc zruší';r.append(h);
+ f.append(ta,r);li.innerHTML='';li.append(f,...sub);open={li,q};
+ const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+4,600)+'px'};ta.addEventListener('input',fit);
+ const doSave=()=>{const t=ta.value.trim();open=null;opts.save(t);render(q)};
+ ok.onclick=doSave;no.onclick=()=>{open=null;render(q)};
+ ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();doSave()}else if(e.key==='Escape'){e.preventDefault();open=null;render(q)}});
+ setTimeout(()=>{fit();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)},0)};
+const uid=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const addNew=(q,at,place)=>{const li=document.createElement('li');li.className='unew';place(li);
+ form(li,q,'',{save:t=>{if(!t)return;const e=get(q.id),a={i:uid(),at,t};
+   const ix=e.a.map((x,i)=>x.at===at?i:-1).filter(i=>i>=0);
+   if(at.startsWith('L:')||at.startsWith('S:')){e.a.splice(ix.length?ix[ix.length-1]+1:e.a.length,0,a)}
+   else{/* insert directly after anchor: becomes first among items anchored here */ const b=e.a.filter(x=>x.at===at);b.forEach(x=>x.at=a.i);e.a.push(a)}
+   save(q.id)}})};
+document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.closest('.he,.ha,.uadd');if(!t)return;const q=t.closest('section.q');if(!q)return;ev.preventDefault();ev.stopPropagation();
+ if(t.classList.contains('uadd')){const at=t.dataset.at;addNew(q,at,li=>{let l;if(at.startsWith('L:'))l=lists(q)[+at.slice(2)];else{l=q.querySelector('ul.ubw[data-s="'+at+'"]');if(!l){l=document.createElement('ul');l.className='ubw';l.dataset.s=at;t.before(l)}}l.append(li)});return}
+ const li=t.closest('li');if(!li)return;
+ if(t.classList.contains('ha')){const at=li.dataset.k||li.dataset.u;addNew(q,at,n=>li.after(n));return}
+ if(li.classList.contains('ub')){const e=get(q.id),a=e.a.find(x=>x.i===li.dataset.u);if(!a)return;
+   form(li,q,a.t,{save:x=>{if(x)a.t=x;save(q.id)},del:()=>{e.a.forEach(y=>{if(y.at===a.i)y.at=a.at});e.a.splice(e.a.indexOf(a),1);save(q.id)}});return}
+ const k=li.dataset.k,e=get(q.id),orig=ORIG.has(li)?(()=>{const d=document.createElement('li');d.innerHTML=ORIG.get(li);return plain(d)})():plain(li);
+ form(li,q,e.m[k]||orig,{save:x=>{if(!x||x===orig)delete e.m[k];else e.m[k]=x;save(q.id)},restore:e.m[k]?()=>{delete e.m[k];save(q.id)}:null})},true);
+})();</script>
+
+<div id="verze" title="Verze souboru">v59 · 23.12. 01:59</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
