@@ -6384,13 +6384,25 @@ li.uedit{list-style:none;margin-left:-1.1em}
 .uform button.pri{background:var(--ac);border-color:var(--ac);color:var(--bg);font-weight:600}
 .uform button.del{color:#d9534f;border-color:#d9534f}
 .uform .uh{font-size:12.5px;color:var(--mu);margin-left:auto}
+.uetb{display:flex;flex-wrap:wrap;gap:4px}
+.uetb button{min-width:34px;height:32px;padding:0 8px!important;font:600 14px/1 system-ui!important}
+.uetb button[aria-pressed=true]{background:var(--ac)!important;border-color:var(--ac)!important;color:var(--bg)!important}
+.uetb .hlp{background:rgba(255,200,0,.45);padding:0 3px;border-radius:3px;color:inherit}
+.ued{font-size:16px;line-height:1.5;min-height:64px;max-height:50vh;overflow:auto;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);word-break:break-word}
+.ued:focus{outline:2px solid var(--ac);outline-offset:1px}
+.ued:empty::before{content:attr(data-ph);color:var(--mu)}
+
 @media print{.he,.ha,.ubg,.uadd{display:none!important}}
 </style>
 <script>(()=>{
 if(!window.BF)return;
 const hash=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const fmt0=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\n/g,'<br>');
+const INL=new Set(['B','STRONG','I','EM','U','SPAN','SUB','SUP','BR']);
+const inl=h=>{const t=document.createElement('template');t.innerHTML=BF.clean(h);const w=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType!==1)return;w(c);if(/^(P|DIV|LI|H4)$/.test(c.tagName)){const f=document.createDocumentFragment();f.append(...c.childNodes);if(c.nextSibling||c.parentNode.lastChild!==c)f.append(document.createElement('br'));c.replaceWith(f)}else if(!INL.has(c.tagName))c.replaceWith(...c.childNodes);else if(c.tagName==='SPAN'&&!c.style.backgroundColor)c.replaceWith(...c.childNodes)})};w(t.content);return t.innerHTML.replace(/\u200b/g,'').replace(/\n/g,'<br>').replace(/(<br>\s*)+$/,'').trim()};
+const isH=t=>/<\/?(b|strong|i|em|u|sub|sup|br|span|p|div)\b/i.test(t);
+const fmt=t=>isH(t)?inl(t):fmt0(t);
 const str=(v,n)=>typeof v==='string'?v.slice(0,n):'';
 window.edClean=v=>{if(!v||typeof v!=='object')return null;const r={m:{},a:[]};
  if(v.m&&typeof v.m==='object')for(const k of Object.keys(v.m).slice(0,2000)){const t=str(v.m[k],8000).trim();if(t&&/^o\d{1,3}:[\w-]{1,20}$/.test(k))r.m[k]=t}
@@ -6403,7 +6415,7 @@ const ORIG=new Map();
 const isTop=el=>!el.closest('.t,figure,.fxw,dialog,.uform');
 const btn=(c,t,lbl)=>{const b=document.createElement('button');b.type='button';b.className=c;b.textContent=t;b.setAttribute('aria-label',lbl);b.title=lbl;return b};
 const ctrls=li=>{if(li.querySelector(':scope > .he'))return;const hb=li.querySelector(':scope > .hb');const he=btn('he','✎','Přepsat bod'),ha=btn('ha','+','Přidat bod pod tento');if(hb)hb.after(he,ha);else li.append(he,ha)};
-const plain=li=>{const c=li.cloneNode(true);c.querySelectorAll('.s,.hb,.he,.ha,.ubg,ul,ol,.uform').forEach(x=>x.remove());c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));return c.textContent.replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').trim()};
+const plain=li=>{const c=li.cloneNode(true);c.querySelectorAll('.s,.hb,.he,.ha,.ubg,ul,ol,.uform').forEach(x=>x.remove());return inl(c.innerHTML.replace(/\s+/g,' ')).trim()};
 const lists=q=>[...q.querySelectorAll('ul,ol')].filter(l=>!l.classList.contains('ubw')&&isTop(l)&&!l.closest('li.ub'));
 const heads=q=>[...q.querySelectorAll(':scope > h3, :scope > h4')];
 const secEnd=h=>{let e=h,n=h.nextElementSibling;while(n&&!/^H[234]$/.test(n.tagName)&&!n.matches('.hc,.nb,.rb,.w,.t,details.w,footer')){e=n;n=n.nextElementSibling}return e};
@@ -6434,19 +6446,32 @@ edAll();
 /* editing form */
 let open=null;
 const close=()=>{if(!open)return;const {li,q}=open;open=null;render(q);window.BF.renderAllHid&&0;document.dispatchEvent(new Event('bf-ed'))};
+const ETB=[['bold','<b>B</b>','Tučně (Ctrl+B)'],['italic','<i>I</i>','Kurzíva (Ctrl+I)'],['underline','<u>U</u>','Podtržení (Ctrl+U)'],['hl','<span class="hlp">Z</span>','Zvýraznit'],['superscript','x²','Horní index (Ctrl+.)'],['subscript','x₂','Dolní index (Ctrl+,)'],['removeFormat','⌫','Vymazat formátování']];
+const HL='rgba(255, 200, 0, 0.45)';
+const ex=(c,v=null)=>{try{return document.execCommand(c,false,v)}catch(e){return false}};
+const cmd=(ed,c)=>{ed.focus();if(c==='hl'){const sl=getSelection();if(sl.rangeCount&&sl.isCollapsed){let n=sl.anchorNode;n=n&&n.nodeType===3?n.parentNode:n;const sp=n&&n.closest&&n.closest('span[style*=background]');if(sp&&ed.contains(sp)){const z=document.createTextNode('\u200b');sp.after(z);const rg=document.createRange();rg.setStart(z,1);rg.collapse(true);sl.removeAllRanges();sl.addRange(rg);paint(ed);return}}ex('styleWithCSS',true);let cur='';try{cur=String(document.queryCommandValue('hiliteColor')||document.queryCommandValue('backColor')).replace(/\s/g,'')}catch(e){}const on=cur===HL.replace(/\s/g,'');if(!ex('hiliteColor',on?'transparent':HL))ex('backColor',on?'transparent':HL);ex('styleWithCSS',false)}else if(c==='removeFormat'){ex('removeFormat');ex('styleWithCSS',true);ex('hiliteColor','transparent');ex('styleWithCSS',false)}else ex(c);paint(ed)};
+const paint=ed=>{const tb=ed.parentNode.querySelector('.uetb');if(!tb)return;tb.querySelectorAll('[data-c]').forEach(b=>{let on=false;try{if(b.dataset.c!=='hl'&&b.dataset.c!=='removeFormat')on=document.queryCommandState(b.dataset.c)}catch(e){}b.setAttribute('aria-pressed',on)})};
 const form=(li,q,txt,opts)=>{if(open)close();li.classList.add('uedit');if(li.dataset.k&&!ORIG.has(li))ORIG.set(li,li.innerHTML);
  const sub=[...li.querySelectorAll(':scope > ul,:scope > ol')];
- const f=document.createElement('div');f.className='uform';const ta=document.createElement('textarea');ta.value=txt;ta.placeholder='Text bodu… (**tučně**, Enter = nový řádek)';ta.setAttribute('aria-label','Text bodu');
+ const f=document.createElement('div');f.className='uform';
+ const tb=document.createElement('div');tb.className='uetb';tb.setAttribute('role','toolbar');tb.setAttribute('aria-label','Formátování');
+ const ed=document.createElement('div');ed.className='ued';ed.contentEditable='true';ed.setAttribute('role','textbox');ed.setAttribute('aria-multiline','true');ed.setAttribute('aria-label','Text bodu');ed.dataset.ph='Text bodu…';ed.innerHTML=fmt(txt||'');
+ ETB.forEach(([c,h,l])=>{const b=document.createElement('button');b.type='button';b.dataset.c=c;b.innerHTML=h;b.setAttribute('aria-label',l);b.dataset.tip=l;b.addEventListener('mousedown',e=>e.preventDefault());b.onclick=()=>cmd(ed,c);tb.append(b)});
  const r=document.createElement('div');r.className='ur';const ok=document.createElement('button');ok.type='button';ok.className='pri';ok.textContent='Uložit';const no=document.createElement('button');no.type='button';no.textContent='Zrušit';r.append(ok,no);
  if(opts.restore){const b=document.createElement('button');b.type='button';b.textContent='Vrátit původní znění';b.onclick=()=>{opts.restore();open=null;render(q)};r.append(b)}
  if(opts.del){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='Smazat bod';b.onclick=()=>{opts.del();open=null;render(q)};r.append(b)}
  const h=document.createElement('span');h.className='uh';h.textContent='Ctrl+Enter uloží, Esc zruší';r.append(h);
- f.append(ta,r);li.innerHTML='';li.append(f,...sub);open={li,q};
- const fit=()=>{ta.style.height='auto';ta.style.height=Math.min(ta.scrollHeight+4,600)+'px'};ta.addEventListener('input',fit);
- const doSave=()=>{const t=ta.value.trim();open=null;opts.save(t);render(q)};
+ f.append(tb,ed,r);li.innerHTML='';li.append(f,...sub);open={li,q};
+ const doSave=()=>{const t=inl(ed.innerHTML);open=null;opts.save(ed.textContent.trim()?t:'');render(q)};
  ok.onclick=doSave;no.onclick=()=>{open=null;render(q)};
- ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();doSave()}else if(e.key==='Escape'){e.preventDefault();open=null;render(q)}});
- setTimeout(()=>{fit();ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)},0)};
+ ed.addEventListener('keydown',e=>{const m=e.ctrlKey||e.metaKey;
+  if(e.key==='Enter'&&m){e.preventDefault();doSave();return}
+  if(e.key==='Escape'){e.preventDefault();open=null;render(q);return}
+  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();if(!ex('insertLineBreak'))ex('insertHTML','<br>');return}
+  if(m&&!e.altKey){const k=e.key.toLowerCase(),c=k==='b'?'bold':k==='i'?'italic':k==='u'?'underline':k==='.'?'superscript':k===','?'subscript':k===' '?'removeFormat':(e.shiftKey&&k==='h')?'hl':null;if(c){e.preventDefault();cmd(ed,c)}}});
+ ed.addEventListener('paste',e=>{const d=e.clipboardData;if(!d)return;e.preventDefault();const hh=d.getData('text/html');if(hh)ex('insertHTML',inl(hh));else ex('insertText',d.getData('text/plain'))});
+ ['keyup','mouseup','focus'].forEach(t=>ed.addEventListener(t,()=>paint(ed)));
+ setTimeout(()=>{ed.focus();const s=getSelection(),rg=document.createRange();rg.selectNodeContents(ed);rg.collapse(false);s.removeAllRanges();s.addRange(rg);paint(ed)},0)};
 const uid=()=>'u'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const addNew=(q,at,place)=>{const li=document.createElement('li');li.className='unew';place(li);
  form(li,q,'',{save:t=>{if(!t)return;const e=get(q.id),a={i:uid(),at,t};
@@ -6464,4 +6489,4 @@ document.addEventListener('click',ev=>{const t=ev.target.closest&&ev.target.clos
  form(li,q,e.m[k]||orig,{save:x=>{if(!x||x===orig)delete e.m[k];else e.m[k]=x;save(q.id)},restore:e.m[k]?()=>{delete e.m[k];save(q.id)}:null})},true);
 })();</script>
 
-<div id="verze" title="Verze souboru">v59 · 23.12. 01:59</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v61 · 23.12. 02:12</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
