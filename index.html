@@ -116,7 +116,7 @@ table{font-size:9.5pt;min-width:0!important;width:100%;border-collapse:collapse}
 .rbar{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--ln)}.rbar i{display:block;height:100%;width:0;transition:width .3s}.rbar .v{background:var(--rv)}.rbar .m{background:var(--rm)}.rbar .x{background:var(--rx)}
 .rleg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px}.rleg>span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:0}.rleg .v::before{background:var(--rv)}.rleg .m::before{background:var(--rm)}.rleg .x::before{background:var(--rx)}.rleg .n::before{background:var(--ln)}
 .hgw{margin:28px 0 0}.hgw h2{font-size:20px;margin:0 0 10px}.hgrid{display:flex;flex-wrap:wrap;gap:8px}.hq{width:44px;height:44px;border-radius:10px;display:grid;place-content:center;font-weight:700;text-decoration:none;color:var(--ink);background:var(--bg);border:2px solid var(--ln)}
-.hq[data-v=v]{background:var(--rv);border-color:var(--rv);color:#fff}.hq[data-v=m]{background:var(--rm);border-color:var(--rm);color:#fff}.hq[data-v=x]{background:var(--rx);border-color:var(--rx);color:#fff}.hq:hover{outline:2px solid var(--ac);outline-offset:2px}
+.hq[data-v=v]{background:var(--rv);border-color:var(--rv);color:#fff}.hq[data-v=m]{background:var(--rm);border-color:var(--rm);color:#fff}.hq[data-v=x]{background:var(--rx);border-color:var(--rx);color:#fff}.hq:hover{outline:2px solid var(--ac);outline-offset:2px}.hq{position:relative}.hq.mc::after{content:'';position:absolute;left:5px;right:5px;bottom:4px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--mc) var(--mw),rgba(128,128,128,.35) 0);box-shadow:0 0 0 1px rgba(0,0,0,.25)}.hq[data-v].mc::after{box-shadow:0 0 0 1px rgba(255,255,255,.55)}.hq.mc{padding-bottom:6px}.hleg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu);margin-top:10px;align-items:center}.hleg i{display:inline-block;width:22px;height:5px;border-radius:3px;vertical-align:middle;margin-right:5px}
 .qc[data-v=v]{border-left:5px solid var(--rv)}.qc[data-v=m]{border-left:5px solid var(--rm)}.qc[data-v=x]{border-left:5px solid var(--rx)}
 @media print{.rb{display:none}}
 mark{background:#ffe066;color:#111}[hidden]{display:none!important}footer{padding-bottom:60px}
@@ -155,7 +155,7 @@ dialog#fgd{border:0;border-radius:16px;padding:0;max-width:min(860px,96vw);width
 <p class="tubk" id="tubk"></p>
 <div class="turow"><button type="button" id="tugo">Ukázat panel Profil</button><button type="button" id="tuok" class="pri">Rozumím</button></div>
 </div></details>
-<div class="hgw"><h2>Hodnocení otázek</h2><div id="hgrid" class="hgrid"></div></div><p id="hcont"></p><p class="sm" id="hprof"></p></div></div>
+<div class="hgw"><h2>Hodnocení otázek</h2><div id="hgrid" class="hgrid"></div><div class="hleg" id="hleg">Barva políčka = tvoje hodnocení · pruh dole = úspěšnost v eliminačním testu: <span><i style="background:#3fb950"></i>od 80 %</span><span><i style="background:#d29922"></i>60–79 %</span><span><i style="background:#d9534f"></i>pod 60 %</span><span><i style="background:rgba(128,128,128,.35)"></i>zatím nezkoušeno</span></div></div><p id="hcont"></p><p class="sm" id="hprof"></p></div></div>
 <div id="quiz" hidden><div class="hw" id="quizb"></div></div>
 <div id="cheat" hidden><div class="hw" id="cheatb"></div></div>
 <div id="pick" hidden><div class="hw"><a class="back" href="#domu">← Domů</a><h1>Výpracky</h1><p class="lead">Vyberte otázku, kterou chcete zobrazit.</p>
@@ -7073,7 +7073,10 @@ document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest
 /* ---- routy ---- */
 window.quizRoute=h=>{scrollTo(0,0);cur=null;M=/^(karticky|kdrill)$/.test(h)?'f':'q';if(h==='kdrill')return drill();if(h==='drill'){T=null;return prac()}if(h==='test'){T=null;return testSetup()}T=null;hub()};
 /* ---- úvodní stránka ---- */
-const homeStat=()=>{const m=M;let e=$('hfs');if(e){M='f';const c=counts(P().cfg.g);e.innerHTML='<b>'+POOL().length+'</b> kartiček · <b>'+(c.n+c.l+c.r)+'</b> dnes na řadě'}e=$('hqs');if(e){M='q';const L=POOL(),x=succ(L);e.innerHTML='<span><b>'+x.n+' / '+L.length+'</b> prošlých otázek</span><span>úspěšnost <b style="color:'+pcol(x.p)+'">'+(x.p==null?'–':x.p+' %')+'</b></span>';const b=$('hqb');if(b){b.style.width=(x.p||0)+'%';b.style.background=pcol(x.p)}}M=m};
+const paintGrid=()=>{const g=$('hgrid');if(!g)return;const q=QS(),by={};CARDS.forEach(c=>{if(c.c&&c.o)(by[c.o]=by[c.o]||[]).push(c)});
+ g.querySelectorAll('.hq').forEach(e=>{const n=parseInt(e.textContent),L=by[n];const t0=e.title.split(' · Eliminační test')[0];if(!L){e.classList.remove('mc');e.title=t0;return}const x=succ(L);e.classList.add('mc');e.style.setProperty('--mc',pcol(x.p));e.style.setProperty('--mw',(x.p==null?0:Math.max(6,x.p))+'%');e.title=t0+' · Eliminační test: '+(x.p==null?'zatím nezkoušeno':x.p+' %')+' ('+x.n+' / '+L.length+' otázek)'})};
+const homeStat=()=>{paintGrid();const m=M;let e=$('hfs');if(e){M='f';const c=counts(P().cfg.g);e.innerHTML='<b>'+POOL().length+'</b> kartiček · <b>'+(c.n+c.l+c.r)+'</b> dnes na řadě'}e=$('hqs');if(e){M='q';const L=POOL(),x=succ(L);e.innerHTML='<span><b>'+x.n+' / '+L.length+'</b> prošlých otázek</span><span>úspěšnost <b style="color:'+pcol(x.p)+'">'+(x.p==null?'–':x.p+' %')+'</b></span>';const b=$('hqb');if(b){b.style.width=(x.p||0)+'%';b.style.background=pcol(x.p)}}M=m};
+{const g=$('hgrid');if(g)new MutationObserver(()=>paintGrid()).observe(g,{childList:true})}
 homeStat();addEventListener('hashchange',()=>setTimeout(homeStat,30));
 const oe=window.edAll;window.edAll=()=>{oe&&oe();homeStat();if(!$('quiz').hidden&&!cur&&!T){const h=location.hash.slice(1);if(h==='otazky'||h==='karticky')hub()}};
 if(/^#(otazky|drill|test)$/.test(location.hash))window.quizRoute(location.hash.slice(1));
@@ -7140,4 +7143,4 @@ const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Obj
 const di=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex');Object.defineProperty(HTMLSelectElement.prototype,'selectedIndex',{get(){return di.get.call(this)},set(v){di.set.call(this,v);const w=this.closest&&this.closest('.csel');if(w&&w.querySelector('.cselb'))w.querySelector('.cselb>span').textContent=(this.options[this.selectedIndex]||{}).textContent||''},configurable:true});
 })();</script>
 
-<div id="verze" title="Verze souboru">v119 · 29.12. 00:03</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v121 · 29.12. 00:17</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
