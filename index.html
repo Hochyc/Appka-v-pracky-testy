@@ -5850,7 +5850,7 @@ const bind=(s,q)=>{
   if(ST.tool==='d'){cur.er=erase(q,s,x,y);return}
   if(ST.tool==='x')return;
   const st={t:ST.tool,c:ST.col[ST.tool],z:zOf(ST.tool),p:[x,y]};cur.st=st;cur.el=null});
- s.addEventListener('pointermove',e=>{if(!cur||cur.tap||cur.s!==s||e.pointerId!==cur.id)return;e.preventDefault();
+ s.addEventListener('pointermove',e=>{if(!cur||cur.tap||cur.s!==s||e.pointerId!==cur.id)return;if(e.buttons===0&&e.pointerType!=='mouse'){end(new PointerEvent('pointerup',e));return}if(e.buttons===0&&e.pointerType==='mouse'&&cur.moved){end(new PointerEvent('pointerup',e));return}e.preventDefault();
   if(!cur.moved&&Math.hypot(e.clientX-cur.x0,e.clientY-cur.y0)>4){cur.moved=true;if(cur.t!=='d'||true)window.inkHide&&inkHide(true)}const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   for(const ev of(evs.length?evs:[e])){const[x,y]=local(ev,s,q);
    if(cur.t==='d'){if(erase(q,s,x,y))cur.er=true;continue}if(cur.t==='x')continue;
@@ -5869,7 +5869,8 @@ const bind=(s,q)=>{
    forward(e,s);return}
   const st=c.st;if(st.t==='p'||st.t==='h')st.p=c.pts;else{if(c.pts.length<4)return;st.p=c.pts.slice(0,4)}
   commit(q,st)};
- s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);
+ s.addEventListener('pointerup',end);s.addEventListener('pointercancel',end);s.addEventListener('lostpointercapture',e=>{if(cur&&cur.s===s&&!cur.tap&&e.pointerId===cur.id)end(new PointerEvent('pointerup',e))});
+ window.addEventListener('pointerup',e=>{if(cur&&cur.s===s&&!cur.tap&&e.pointerId===cur.id)end(e)},true);
  const stopPen=e=>{if(!body.classList.contains('ink-on'))return;if(window.__penT&&Date.now()-window.__penT<400){e.preventDefault();return}for(const tc of e.changedTouches){if(tc.touchType==='stylus'||ST.fg){e.preventDefault();return}}};
  s.addEventListener('touchstart',stopPen,{passive:false});s.addEventListener('touchmove',stopPen,{passive:false});
  s.addEventListener('contextmenu',e=>{if(body.classList.contains('ink-on'))e.preventDefault()})};
@@ -7156,4 +7157,4 @@ const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Obj
 const di=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex');Object.defineProperty(HTMLSelectElement.prototype,'selectedIndex',{get(){return di.get.call(this)},set(v){di.set.call(this,v);const w=this.closest&&this.closest('.csel');if(w&&w.querySelector('.cselb'))w.querySelector('.cselb>span').textContent=(this.options[this.selectedIndex]||{}).textContent||''},configurable:true});
 })();</script>
 
-<div id="verze" title="Verze souboru">v136 · 29.12. 19:18</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v137 · 29.12. 19:22</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
