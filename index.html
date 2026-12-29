@@ -5784,8 +5784,8 @@ W.forEach(w=>{const b=w.querySelector('.ddb');b.addEventListener('click',e=>{e.s
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('.ddw'))close()},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 const shb=$('inkshb'),wdb=$('inkwdb'),z=$('inkz');
-const sync=()=>{const p=bar.querySelector('#inkshw [data-tool][aria-pressed=true]');shb.classList.toggle('on',!!p);if(p)shb.querySelector('.ddi').innerHTML=p.innerHTML;
- const v=Math.max(1,Math.min(14,+(z&&z.value)||3));wdb.querySelector('.wdi').style.height=Math.max(2,Math.round(v/2))+'px';wdb.disabled=!!bar.querySelector('[data-tool=d][aria-pressed=true]')};
+let busy=0;const sync=()=>{if(busy)return;busy=1;try{sync0()}finally{busy=0}};const sync0=()=>{const p=bar.querySelector('#inkshw [data-tool][aria-pressed=true]');shb.classList.toggle('on',!!p);if(p&&shb.querySelector('.ddi').innerHTML!==p.innerHTML)shb.querySelector('.ddi').innerHTML=p.innerHTML;
+ const v=Math.max(1,Math.min(14,+(z&&z.value)||3));wdb.querySelector('.wdi').style.height=Math.max(2,Math.round(v/2))+'px';const dis=!!bar.querySelector('[data-tool=d][aria-pressed=true]');if(wdb.disabled!==dis)wdb.disabled=dis};
 new MutationObserver(sync).observe(bar,{subtree:true,attributes:true,attributeFilter:['aria-pressed','value','disabled']});if(z){z.addEventListener('input',sync);z.addEventListener('change',sync)}
 sync()})();</script>
 <style>:root{--ik-r:light-dark(#d32f2f,#ff7b72);--ik-b:light-dark(#1565c0,#6cb6ff);--ik-g:light-dark(#2e7d32,#6fdc8c);--ik-y:light-dark(#f2c200,#ffe066)}</style>
@@ -7201,4 +7201,4 @@ const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Obj
 const di=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex');Object.defineProperty(HTMLSelectElement.prototype,'selectedIndex',{get(){return di.get.call(this)},set(v){di.set.call(this,v);const w=this.closest&&this.closest('.csel');if(w&&w.querySelector('.cselb'))w.querySelector('.cselb>span').textContent=(this.options[this.selectedIndex]||{}).textContent||''},configurable:true});
 })();</script>
 
-<div id="verze" title="Verze souboru">v140 · 29.12. 19:37</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v141 · 29.12. 19:48</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
