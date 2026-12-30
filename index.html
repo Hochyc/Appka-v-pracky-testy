@@ -5745,12 +5745,19 @@ svg.ink{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-in
 @media print{svg.ink,.inkrow,#inkb,.anpad{display:none!important}.q{width:auto!important;transform:none!important;margin-bottom:0!important}}
 </style>
 <div id="inkb" role="toolbar" aria-label="Kreslení do výpisků">
-<button type="button" class="hd" id="inkhd" title="Přetažením přesunete lištu k jinému okraji" aria-label="Přesunout lištu (šipkami)">⠿</button><div class="g"><button type="button" data-tool="p" title="Pero" aria-label="Pero">✎</button><button type="button" data-tool="h" title="Zvýrazňovač" aria-label="Zvýrazňovač"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="2" y="7" width="16" height="7" rx="2" fill="currentColor" opacity=".45"/></svg></button><span class="ddw" id="inkshw"><button type="button" class="ddb" id="inkshb" title="Tvary a text (čára, šipka, obdélník, elipsa, text)" aria-label="Tvary a text" aria-haspopup="true" aria-expanded="false"><span class="ddi">╱</span><span class="ddc" aria-hidden="true">▾</span></button><span class="ddp" role="menu"><button type="button" data-tool="l" title="Čára" aria-label="Čára">╱</button><button type="button" data-tool="a" title="Šipka" aria-label="Šipka">↗</button><button type="button" data-tool="r" title="Obdélník" aria-label="Obdélník">▭</button><button type="button" data-tool="e" title="Elipsa" aria-label="Elipsa">◯</button><button type="button" data-tool="x" title="Text" aria-label="Text"><b style="font-family:serif">T</b></button></span></span><button type="button" id="inkptr" title="Ukazovátko (laser): stopa po chvíli zmizí a nic se neuloží. Klávesa L" aria-label="Ukazovátko" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="13.5" cy="6.5" r="3.2" fill="#ff3b30"/><circle cx="13.5" cy="6.5" r="5.6" fill="#ff3b30" opacity=".25"/><path d="M3 17l7.2-7.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" data-tool="d" title="Guma (smaže celý tah). Dalším klepnutím nebo klávesou E zpět na předchozí nástroj" aria-label="Guma">⌫</button></div>
+<button type="button" class="hd" id="inkhd" title="Přetažením přesunete lištu k jinému okraji" aria-label="Přesunout lištu (šipkami)">⠿</button><div class="g"><button type="button" data-tool="p" title="Pero" aria-label="Pero">✎</button><button type="button" data-tool="h" title="Zvýrazňovač" aria-label="Zvýrazňovač"><svg width="20" height="20" viewBox="0 0 20 20"><rect x="2" y="7" width="16" height="7" rx="2" fill="currentColor" opacity=".45"/></svg></button><span class="ddw" id="inkshw"><button type="button" class="ddb" id="inkshb" title="Tvary a text (čára, šipka, obdélník, elipsa, text)" aria-label="Tvary a text" aria-haspopup="true" aria-expanded="false"><span class="ddi">╱</span><span class="ddc" aria-hidden="true">▾</span></button><span class="ddp" role="menu"><button type="button" data-tool="l" title="Čára" aria-label="Čára">╱</button><button type="button" data-tool="a" title="Šipka" aria-label="Šipka">↗</button><button type="button" data-tool="r" title="Obdélník" aria-label="Obdélník">▭</button><button type="button" data-tool="e" title="Elipsa" aria-label="Elipsa">◯</button><button type="button" data-tool="x" title="Text" aria-label="Text"><b style="font-family:serif">T</b></button></span></span><button type="button" id="inkptr" title="Ukazovátko (laser): stopa po chvíli zmizí a nic se neuloží. Klávesa L" aria-label="Ukazovátko" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><circle cx="13.5" cy="6.5" r="3.2" fill="#ff3b30"/><circle cx="13.5" cy="6.5" r="5.6" fill="#ff3b30" opacity=".25"/><path d="M3 17l7.2-7.2" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" data-tool="v" title="Laso: zakroužkujte nakreslené věci, pak je přetáhněte, zvětšete/zmenšete za rohy, obarvěte klepnutím na barvu nebo smažte klávesou Delete" aria-label="Laso – výběr kreseb"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><ellipse cx="10.5" cy="8" rx="7" ry="5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.6 2"/><path d="M6 12.5c-1.5 1.2-1.2 3.2.6 3.6 1.2.3 1.8-.6 1.3-1.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button><button type="button" data-tool="d" title="Guma (smaže celý tah). Dalším klepnutím nebo klávesou E zpět na předchozí nástroj" aria-label="Guma">⌫</button></div>
 <div class="g"><button type="button" class="sw" data-col="k" title="Barva inkoustu" aria-label="Barva inkoustu"><i style="--c:var(--ink)"></i></button><button type="button" class="sw" data-col="r" title="Červená" aria-label="Červená"><i style="--c:var(--ik-r)"></i></button><button type="button" class="sw" data-col="b" title="Modrá" aria-label="Modrá"><i style="--c:var(--ik-b)"></i></button><button type="button" class="sw" data-col="g" title="Zelená" aria-label="Zelená"><i style="--c:var(--ik-g)"></i></button><button type="button" class="sw" data-col="y" title="Žlutá" aria-label="Žlutá"><i style="--c:var(--ik-y)"></i></button></div>
 <div class="g lzg"><label class="zr"><span class="lzt">Doba stopy</span><input type="range" id="inklzt" min="0.5" max="6" step="0.5" value="1.8" aria-label="Doba, po kterou je stopa ukazovátka vidět"><output id="inklzo" for="inklzt">1,8 s</output></label></div><div class="g"><span class="ddw" id="inkwdw"><button type="button" class="ddb" id="inkwdb" title="Tloušťka čáry" aria-label="Tloušťka čáry" aria-haspopup="true" aria-expanded="false"><span class="ddi"><i class="wdi"></i></span><span class="ddc" aria-hidden="true">▾</span></button><span class="ddp ddw2" role="menu"><button type="button" class="wd" data-w="0" title="Tenká" aria-label="Tenká čára"><i style="width:14px;height:2px"></i></button><button type="button" class="wd" data-w="1" title="Střední" aria-label="Střední čára"><i style="width:14px;height:4px"></i></button><button type="button" class="wd" data-w="2" title="Silná" aria-label="Silná čára"><i style="width:14px;height:7px"></i></button><label class="zr"><span class="vh">Tloušťka v pixelech</span><input type="range" id="inkz" min="1" max="30" step="1" value="3"><output id="inkzo" for="inkz">3 px</output></label></span></span></div>
 <div class="g"><button type="button" id="inkun" title="Zpět (Ctrl+Z)" aria-label="Zpět">↶</button><button type="button" id="inkre" title="Znovu" aria-label="Znovu">↷</button><button type="button" id="inkfg" title="Co dělá prst na dotykové obrazovce" aria-pressed="false">☝<span class="lt"> prst kreslí</span></button><button type="button" id="inkdone" aria-label="Hotovo, ukončit kreslení"><span class="lt">Hotovo</span><span class="ic" aria-hidden="true">✓</span></button></div>
 </div>
 <div id="inkmsg" role="status" aria-live="polite"></div><style>
+svg.ink .isl{fill:color-mix(in srgb,var(--ac) 8%,transparent);stroke:var(--ac);stroke-width:1.5;stroke-dasharray:5 4;pointer-events:none;animation:isl 0.6s linear infinite}
+@keyframes isl{to{stroke-dashoffset:-18}}
+svg.ink .inksel .isb{fill:color-mix(in srgb,var(--ac) 6%,transparent);stroke:var(--ac);stroke-width:1.5;stroke-dasharray:6 4;animation:isl .8s linear infinite}
+svg.ink .inksel .ish{fill:var(--bg);stroke:var(--ac);stroke-width:2}
+body.ink-on.ink-ls svg.ink{cursor:crosshair}
+@media (prefers-reduced-motion:reduce){svg.ink .isl,svg.ink .inksel .isb{animation:none}}
+</style><style>
 #inkb.dk-l,#inkb.dk-r{overflow:visible!important}
 #inkb .ddw{position:relative;display:inline-flex}
 #inkb .ddb{width:46px!important;display:flex!important;gap:1px;align-items:center;justify-content:center}
@@ -5850,7 +5857,7 @@ const render=q=>{const d=D()[q.id];if(!d&&!body.classList.contains('ink-on')){co
  const rb=document.documentElement.clientWidth;const ML=Math.max(0,Math.floor((qr.left-lb)/k)),MR=Math.max(0,Math.floor((rb-qr.right)/k)-2);
  s.setAttribute('width',W+ML+MR);s.setAttribute('height',H);s.setAttribute('viewBox',(-ML)+' 0 '+(W+ML+MR)+' '+H);s.style.left=(-ML)+'px'}s.replaceChildren();s._abs=[];
  if(!d)return;const list=anchors(q);
- d.s.forEach((st,i)=>{const a=findA(list,st);if(!a||!vis(a))return;const o=off(a,q);if(!o)return;const P=st.p.map((v,j)=>v+(j%2?o.y:o.x));const el=shape(st,P);el.dataset.i=i;s.appendChild(el);s._abs.push({i,P,st,el})})};
+ d.s.forEach((st,i)=>{const a=findA(list,st);if(!a||!vis(a))return;const o=off(a,q);if(!o)return;const P=st.p.map((v,j)=>v+(j%2?o.y:o.x));const el=shape(st,P);el.dataset.i=i;s.appendChild(el);s._abs.push({i,P,st,el})});if(SEL&&SEL.q===q)drawSel(q,s)};
 let raf=0;const dirty=new Set();const later=q=>{dirty.add(q);if(!raf)raf=requestAnimationFrame(()=>{raf=0;const l=[...dirty];dirty.clear();l.forEach(q=>{fix(q);render(q)})})};
 const qsAll=()=>[...document.querySelectorAll('main .q')];
 const RO=new ResizeObserver(es=>es.forEach(e=>{if(e.target._ink_h!==e.target.offsetHeight){e.target._ink_h=e.target.offsetHeight;later(e.target)}}));
@@ -5863,6 +5870,7 @@ addEventListener('hashchange',()=>setTimeout(()=>inkAll(),60));
 const UN=[],RD=[];
 const btnState=()=>{$('inkun').disabled=!UN.length;$('inkre').disabled=!RD.length};
 const apply=(op,inv)=>{const q=document.getElementById(op.q);const dd=D();
+ if(op.op==='set'){const arr=JSON.parse(JSON.stringify(inv?op.old:op.nw));if(arr.length){dd[op.q]=dd[op.q]||{w:op.w,pad:0,s:[]};dd[op.q].s=arr}else if(dd[op.q]){dd[op.q].s=[];if(!dd[op.q].pad)delete dd[op.q]}SEL=null;save();if(q){ensurePad(q);fix(q);render(q)}return}
  if((op.op==='add')!==inv){dd[op.q]=dd[op.q]||{w:op.w,pad:0,s:[]};dd[op.q].s.splice(op.i,0,op.st)}
  else if(op.op==='add'||op.op==='del'){const d=dd[op.q];if(d){d.s.splice(op.i,1);if(!d.s.length&&!d.pad)delete dd[op.q]}}
  save();if(q){ensurePad(q);fix(q);render(q)}};
@@ -5892,25 +5900,57 @@ const textAt=(q,s,e,x,y)=>{const z=zOf('x'),k=s.getBoundingClientRect().width/q.
 const commit=(q,st)=>{const dd=D();let d=dd[q.id];const w=d?d.w:q.offsetWidth;const A=pickAnchor(q,st.p[0],st.p[1]);if(!A||!A.o)return;
  st.a=A.i;st.k=key(A.el);st.p=st.p.map((v,j)=>Math.round((v-(j%2?A.o.y:A.o.x))*10)/10);
  if(!d){d=dd[q.id]={w,pad:0,s:[]}}const i=d.s.length;d.s.push(st);push({op:'add',q:q.id,i,st,w:d.w});save();RO.observe(q);fix(q);render(q)};
+/* ---- laso ---- */
+let SEL=null;
+const inPoly=(x,y,P)=>{let c=false;for(let i=0,j=P.length-2;i<P.length;j=i,i+=2){const xi=P[i],yi=P[i+1],xj=P[j],yj=P[j+1];if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))c=!c}return c};
+const bbOf=(s,idx)=>{let x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;for(const a of s._abs||[]){if(!idx.includes(a.i))continue;let b;if(a.st.t==='x'){try{b=a.el.getBBox()}catch(_){continue}b={x1:b.x,y1:b.y,x2:b.x+b.width,y2:b.y+b.height}}else{const P=hitPts(a);b={x1:1e9,y1:1e9,x2:-1e9,y2:-1e9};for(let i=0;i<P.length;i+=2){b.x1=Math.min(b.x1,P[i]);b.x2=Math.max(b.x2,P[i]);b.y1=Math.min(b.y1,P[i+1]);b.y2=Math.max(b.y2,P[i+1])}const h=a.st.z/2;b.x1-=h;b.y1-=h;b.x2+=h;b.y2+=h}
+ x1=Math.min(x1,b.x1);y1=Math.min(y1,b.y1);x2=Math.max(x2,b.x2);y2=Math.max(y2,b.y2)}return x1>x2?null:{x1:x1-6,y1:y1-6,x2:x2+6,y2:y2+6}};
+const drawSel=(q,s)=>{s.querySelectorAll('.inksel').forEach(e=>e.remove());if(!SEL||SEL.q!==q)return;const b=bbOf(s,SEL.idx);if(!b){SEL=null;return}SEL.b=b;
+ const g=document.createElementNS(NS,'g');g.setAttribute('class','inksel');const r=document.createElementNS(NS,'rect');r.setAttribute('x',b.x1);r.setAttribute('y',b.y1);r.setAttribute('width',b.x2-b.x1);r.setAttribute('height',b.y2-b.y1);r.setAttribute('class','isb');g.appendChild(r);
+ [[b.x1,b.y1],[b.x2,b.y1],[b.x2,b.y2],[b.x1,b.y2]].forEach(([x,y],k)=>{const h=document.createElementNS(NS,'rect');h.setAttribute('x',x-6);h.setAttribute('y',y-6);h.setAttribute('width',12);h.setAttribute('height',12);h.setAttribute('rx',3);h.setAttribute('class','ish ish'+k);g.appendChild(h)});s.appendChild(g)};
+const clearSel=()=>{if(!SEL)return;const q=SEL.q;SEL=null;const s=SV.get(q);if(s)s.querySelectorAll('.inksel').forEach(e=>e.remove())};
+window.inkClearSel=clearSel;
+const selTransform=(s,f)=>{for(const a of s._abs||[])if(SEL.idx.includes(a.i))a.el.setAttribute('transform',f);const g=s.querySelector('.inksel');if(g)g.setAttribute('transform',f)};
+const selCommit=(q,s,fn,zk)=>{const d=D()[q.id];if(!d)return;const old=JSON.parse(JSON.stringify(d.s));
+ for(const a of s._abs||[]){if(!SEL.idx.includes(a.i))continue;const st=d.s[a.i];const P=a.P;st.p=st.p.map((v,j)=>{const nv=fn(P[j-(j%2)],P[j-(j%2)+1]);return Math.round((v+(j%2?nv[1]-P[j]:nv[0]-P[j]))*10)/10});if(zk&&zk!==1)st.z=Math.max(.5,Math.min(60,Math.round(st.z*zk*10)/10))}
+ push({op:'set',q:q.id,old,nw:JSON.parse(JSON.stringify(d.s)),w:d.w});save();fix(q);render(q)};
+const selEdit=(mut)=>{if(!SEL)return false;const q=SEL.q,d=D()[q.id];if(!d)return false;const old=JSON.parse(JSON.stringify(d.s));const r=mut(d);push({op:'set',q:q.id,old,nw:JSON.parse(JSON.stringify(d.s)),w:d.w});if(!d.s.length&&!d.pad)delete D()[q.id];save();fix(q);render(q);return r};
+window.inkSelColor=c=>selEdit(d=>{SEL.idx.forEach(i=>{if(d.s[i])d.s[i].c=c})});
+window.inkSelDelete=()=>{if(!SEL)return;const idx=SEL.idx.slice().sort((a,b)=>b-a);const n=idx.length;selEdit(d=>{idx.forEach(i=>d.s.splice(i,1))});SEL=null;const q=document.querySelector('.q svg.ink .inksel');if(q)q.remove();msg('Smazáno '+n+(n===1?' kresba':n<5?' kresby':' kreseb')+'.',1500)};
+const lDown=(q,s,x,y)=>{if(SEL&&SEL.q===q&&SEL.b){const b=SEL.b,C=[[b.x1,b.y1],[b.x2,b.y1],[b.x2,b.y2],[b.x1,b.y2]];
+  for(let k=0;k<4;k++)if(Math.hypot(x-C[k][0],y-C[k][1])<16){const o=C[(k+2)%4];return{m:'sc',ax:o[0],ay:o[1],d0:Math.hypot(x-o[0],y-o[1])||1,k:1}}
+  if(x>=b.x1&&x<=b.x2&&y>=b.y1&&y<=b.y2)return{m:'mv',dx:0,dy:0}}
+ if(SEL){const oq=SEL.q;clearSel()}return{m:'ls'}};
+const lMove=(c,x,y)=>{const L=c.ls;if(L.m==='ls'){const n=c.pts.length;if(Math.hypot(x-c.pts[n-2],y-c.pts[n-1])>=2)c.pts.push(x,y);if(c.el)c.el.remove();const el=document.createElementNS(NS,'polyline');el.setAttribute('points',c.pts.join(' '));el.setAttribute('class','isl');c.s.appendChild(el);c.el=el}
+ else if(L.m==='mv'){L.dx=x-c.pts[0];L.dy=y-c.pts[1];selTransform(c.s,'translate('+L.dx+' '+L.dy+')')}
+ else{L.k=Math.max(.1,Math.min(10,Math.hypot(x-L.ax,y-L.ay)/L.d0));selTransform(c.s,'translate('+L.ax+' '+L.ay+') scale('+L.k+') translate('+(-L.ax)+' '+(-L.ay)+')')}};
+const lEnd=(c,e)=>{const L=c.ls,q=c.q,s=c.s;
+ if(!c.moved){if(L.m==='ls'){clearSel();forward(e,s)}return}
+ if(L.m==='ls'){const P=c.pts;if(P.length<6)return;const idx=[];for(const a of s._abs||[]){let pts;if(a.st.t==='x'){try{const b=a.el.getBBox();pts=[b.x+b.width/2,b.y+b.height/2]}catch(_){continue}}else pts=hitPts(a);let n=0;for(let i=0;i<pts.length;i+=2)if(inPoly(pts[i],pts[i+1],P))n++;if(n&&n>=pts.length/2*.5)idx.push(a.i)}
+  if(idx.length){SEL={q,idx};drawSel(q,s);msg('Vybráno '+idx.length+(idx.length===1?' kresba':idx.length<5?' kresby':' kreseb')+': přetáhněte, za roh změňte velikost, barvou obarvěte, Delete smaže.',3000)}else msg('V lasu není žádná kresba.',1500);return}
+ if(L.m==='mv'){const dx=L.dx,dy=L.dy;if(Math.abs(dx)+Math.abs(dy)<.5){render(q);return}selCommit(q,s,(px,py)=>[px+dx,py+dy])}
+ else{const k=L.k,ax=L.ax,ay=L.ay;if(Math.abs(k-1)<.01){render(q);return}selCommit(q,s,(px,py)=>[ax+(px-ax)*k,ay+(py-ay)*k],k)}};
 const bind=(s,q)=>{
  s.addEventListener('pointerdown',e=>{if(!body.classList.contains('ink-on'))return;if(e.button>0)return;
   if(e.pointerType==='pen'&&ST.fg&&!ST.penSeen){ST.penSeen=1;ST.fg=false;saveST();fgUI();msg('Rozpoznáno pero: kreslíte perem, prstem posouváte stránkou.',4000)}
   if(e.pointerType==='touch'&&!ST.fg){cur={tap:1,x0:e.clientX,y0:e.clientY,q,s};return}
   if(!e.isPrimary)return;e.preventDefault();const[x,y]=local(e,s,q);
   cur={q,s,x0:e.clientX,y0:e.clientY,moved:false,pts:[x,y],t:ST.tool,id:e.pointerId};try{s.setPointerCapture(e.pointerId)}catch(_){}
+  if(ST.tool==='v'){cur.ls=lDown(q,s,x,y);return}
   if(ST.tool==='d'){cur.er=erase(q,s,x,y);return}
   if(ST.tool==='x')return;
   const st={t:ST.tool,c:ST.col[ST.tool],z:zOf(ST.tool),p:[x,y]};cur.st=st;cur.el=null});
  s.addEventListener('pointermove',e=>{if(!cur||cur.tap||cur.s!==s||e.pointerId!==cur.id)return;if(e.buttons===0&&e.pointerType!=='mouse'){end(new PointerEvent('pointerup',e));return}if(e.buttons===0&&e.pointerType==='mouse'&&cur.moved){end(new PointerEvent('pointerup',e));return}e.preventDefault();
   if(!cur.moved&&Math.hypot(e.clientX-cur.x0,e.clientY-cur.y0)>4){cur.moved=true;if(cur.t!=='d'||true)window.inkHide&&inkHide(true)}const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   for(const ev of(evs.length?evs:[e])){const[x,y]=local(ev,s,q);
-   if(cur.t==='d'){if(erase(q,s,x,y))cur.er=true;continue}if(cur.t==='x')continue;
+   if(cur.t==='v'){if(cur.moved)lMove(cur,x,y);continue}if(cur.t==='d'){if(erase(q,s,x,y))cur.er=true;continue}if(cur.t==='x')continue;
    const st=cur.st;if(st.t==='p'||st.t==='h'){const n=cur.pts.length;if(Math.hypot(x-cur.pts[n-2],y-cur.pts[n-1])>=1.2)cur.pts.push(x,y)}else cur.pts=[cur.pts[0],cur.pts[1],x,y]}
   if(cur.st&&cur.moved){if(cur.el)cur.el.remove();const st=cur.st,P=cur.pts.slice();
    if(st.t!=='p'&&st.t!=='h'&&P.length<4)return;cur.el=shape({...st},P);s.appendChild(cur.el)}});
  const end=e=>{if(!cur||cur.s!==s)return;const c=cur;if(!c.tap&&e.pointerId!==c.id)return;cur=null;window.inkHide&&inkHide(false);
   if(c.tap){if(e.type==='pointerup'&&Math.hypot(e.clientX-c.x0,e.clientY-c.y0)<8)forward(e,s);return}
   if(e.pointerId!==c.id)return;if(c.el)c.el.remove();
+  if(c.t==='v'){if(e.type==='pointerup'||c.moved)lEnd(c,e);else if(c.q)render(c.q);return}
   if(e.type!=='pointerup'&&!(c.moved&&c.st))return;
   if(c.t==='x'){if(!c.moved){const[x,y]=local(e,s,q);textAt(q,s,e,x,y)}return}
   if(c.t==='d'){if(!c.moved&&!c.er)forward(e,s);return}
@@ -5943,16 +5983,16 @@ const fgUI=()=>{const b=$('inkfg');b.innerHTML='☝<span class="lt"> '+(ST.fg?'p
  document.querySelectorAll('svg.ink').forEach(s=>s.style.touchAction=ST.fg?'none':'pan-x pan-y pinch-zoom')};
 const tbUI=()=>{document.querySelectorAll('#inkb [data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===ST.tool));
  const ck=ST.col[ST.tool]||'k';document.querySelectorAll('#inkb [data-col]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.col===ck);b.disabled=ST.tool==='d'});
- const tl=ST.tool==='d'?'p':ST.tool,zv=zOf(tl);document.querySelectorAll('#inkb [data-w]').forEach(b=>{b.setAttribute('aria-pressed',WID[tl][+b.dataset.w]===zv);b.disabled=ST.tool==='d'});
- const sl=$('inkz');sl.min=RNG[tl][0];sl.max=RNG[tl][1];sl.value=zv;sl.disabled=ST.tool==='d';$('inkzo').textContent=zv+' px';sl.setAttribute('aria-valuetext',zv+' pixelů');
- body.classList.toggle('ink-er',ST.tool==='d');body.classList.toggle('ink-tx',ST.tool==='x')};
+ const tl=ST.tool==='d'||ST.tool==='v'?'p':ST.tool,zv=zOf(tl);document.querySelectorAll('#inkb [data-w]').forEach(b=>{b.setAttribute('aria-pressed',WID[tl][+b.dataset.w]===zv);b.disabled=ST.tool==='d'||ST.tool==='v'});
+ const sl=$('inkz');sl.min=RNG[tl][0];sl.max=RNG[tl][1];sl.value=zv;sl.disabled=ST.tool==='d'||ST.tool==='v';$('inkzo').textContent=zv+' px';sl.setAttribute('aria-valuetext',zv+' pixelů');
+ body.classList.toggle('ink-er',ST.tool==='d');body.classList.toggle('ink-tx',ST.tool==='x');body.classList.toggle('ink-ls',ST.tool==='v');if(ST.tool!=='v')clearSel()};
 const swapEr=()=>{if(ST.tool==='d'){ST.tool=ST.last&&ST.last!=='d'?ST.last:'p'}else{ST.last=ST.tool;ST.tool='d'}saveST();tbUI()};
 document.querySelectorAll('#inkb [data-tool]').forEach(b=>b.onclick=()=>{const v=b.dataset.tool;if(v==='d'){swapEr();return}ST.tool=v;ST.last=v;saveST();tbUI()});
-document.querySelectorAll('#inkb [data-col]').forEach(b=>b.onclick=()=>{if(ST.tool==='d')return;ST.col[ST.tool]=b.dataset.col;saveST();tbUI()});
+document.querySelectorAll('#inkb [data-col]').forEach(b=>b.onclick=()=>{if(ST.tool==='d')return;if(ST.tool==='v'){if(SEL)inkSelColor(b.dataset.col);else msg('Nejdřív lasem zakroužkujte, co chcete obarvit.',1800);return}ST.col[ST.tool]=b.dataset.col;saveST();tbUI()});
 document.querySelectorAll('#inkb [data-w]').forEach(b=>b.onclick=()=>{if(ST.tool==='d')return;ST.z[ST.tool]=WID[ST.tool][+b.dataset.w];saveST();tbUI()});
 $('inkz').addEventListener('input',e=>{if(ST.tool==='d')return;ST.z[ST.tool]=+e.target.value;saveST();tbUI()});
 $('inkfg').onclick=()=>{ST.fg=!ST.fg;saveST();fgUI();msg(ST.fg?'Prstem teď kreslíte.':'Prstem teď posouváte; kreslíte perem nebo myší.')};
-const set=on=>{body.classList.toggle('ink-on',on);$('bink').setAttribute('aria-pressed',on);$('bink').textContent=on?'Ukončit kreslení':'Kreslit do výpisků';inkAll();fgUI();tbUI();btnState();
+const set=on=>{if(!on)clearSel();body.classList.toggle('ink-on',on);$('bink').setAttribute('aria-pressed',on);$('bink').textContent=on?'Ukončit kreslení':'Kreslit do výpisků';inkAll();fgUI();tbUI();btnState();
  if(on&&innerWidth<1000&&window.setNav)try{setNav(false)}catch(e){}};
 $('bink').onclick=()=>{const on=!body.classList.contains('ink-on');set(on);if(on){msg(isTouchDev?'Kreslete perem nebo prstem. Krátké klepnutí funguje jako obyčejné kliknutí.':'Kreslete myší. Krátké kliknutí funguje jako obyčejné kliknutí.',4500);if(innerWidth<900){const nt=document.getElementById('ntog');if(nt&&nt.getAttribute('aria-expanded')==='true')nt.click()}}};
 $('inkdone').onclick=()=>set(false);
@@ -5982,7 +6022,7 @@ if(!['b','t','l','r'].includes(ST.dock))ST.dock='b';dock(ST.dock);
  hd.addEventListener('keydown',e=>{const m={ArrowUp:'t',ArrowDown:'b',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(!m)return;e.preventDefault();const r=bar.getBoundingClientRect();ST.dock=m;saveST();dock(m,r);hd.focus()})}
 {const setPad=()=>{const r=bar.getBoundingClientRect();body.style.setProperty('--inkh',(r.height+20)+'px');body.style.setProperty('--inkw',(r.width+20)+'px')};new ResizeObserver(setPad).observe(bar);addEventListener('resize',setPad);setPad()}
 window.inkHide=()=>{};
-document.addEventListener('keydown',e=>{if(!body.classList.contains('ink-on')||e.target.closest&&e.target.closest('input,textarea,[contenteditable=true]'))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?$('inkre'):$('inkun')).click()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('inkre').click()}else if(e.key==='Escape')set(false);else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='e'){e.preventDefault();swapEr()}});
+document.addEventListener('keydown',e=>{if(!body.classList.contains('ink-on')||e.target.closest&&e.target.closest('input,textarea,[contenteditable=true]'))return;if(SEL&&(e.key==='Delete'||e.key==='Backspace')){e.preventDefault();inkSelDelete();return}if(SEL&&e.key==='Escape'){e.preventDefault();clearSel();return}if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='z'){e.preventDefault();(e.shiftKey?$('inkre'):$('inkun')).click()}else if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='y'){e.preventDefault();$('inkre').click()}else if(e.key==='Escape')set(false);else if(!e.ctrlKey&&!e.metaKey&&!e.altKey&&e.key.toLowerCase()==='e'){e.preventDefault();swapEr()}});
 tbUI();btnState();setTimeout(()=>inkAll(),0);
 })();
 </script>
@@ -7208,4 +7248,4 @@ const d=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'value');Obj
 const di=Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype,'selectedIndex');Object.defineProperty(HTMLSelectElement.prototype,'selectedIndex',{get(){return di.get.call(this)},set(v){di.set.call(this,v);const w=this.closest&&this.closest('.csel');if(w&&w.querySelector('.cselb'))w.querySelector('.cselb>span').textContent=(this.options[this.selectedIndex]||{}).textContent||''},configurable:true});
 })();</script>
 
-<div id="verze" title="Verze souboru">v143 · 29.12. 20:17</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
+<div id="verze" title="Verze souboru">v145 · 30.12. 16:13</div><style>#verze{position:fixed;top:4px;right:6px;z-index:2;font-size:11px;line-height:1;padding:3px 6px;border-radius:6px;color:var(--mu);background:var(--bg);opacity:.85;pointer-events:none;font-variant-numeric:tabular-nums}@media print{#verze{display:none}}</style></body></html>
